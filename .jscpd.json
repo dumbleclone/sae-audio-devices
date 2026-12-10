@@ -1,0 +1,18 @@
+{
+  "path": ["src", "scripts", "e2e", ".github"],
+  "format": ["typescript", "tsx", "javascript", "yaml"],
+  "minTokens": 60,
+  "minLines": 6,
+  "absolute": true,
+  "exitCode": 1,
+  "reporters": ["console", "json"],
+  "output": ".jscpd",
+  "gitignore": true,
+  "ignore": [
+    "**/._*",
+    "**/node_modules/**",
+    "**/.next/**",
+    "src/shared/components/ui/**",
+    "**/*.d.ts"
+  ]
+}

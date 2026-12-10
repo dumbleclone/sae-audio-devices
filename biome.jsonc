@@ -1,0 +1,129 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next",
+    "ultracite/biome/vitest",
+    // Project + types domains: module graph and type inference (cycles,
+    // undeclared deps, deprecated imports). Scans the whole repo on every run.
+    "ultracite/biome/type-aware"
+  ],
+  "vcs": {
+    // `biome check --changed` diffs against this; the repo's base is dev.
+    "defaultBranch": "dev"
+  },
+  "files": {
+    // Written only by the shadcn CLI: formatting it would turn every CLI
+    // update into a diff against our own edits. graphify-out is generated.
+    // .agents/skills links to .claude/skills, whose skills are installed per
+    // machine, so a fresh clone holds a dangling link.
+    "includes": ["!src/shared/components/ui", "!graphify-out", "!.agents"]
+  },
+  "linter": {
+    "rules": {
+      "complexity": {
+        "noExcessiveLinesPerFunction": {
+          "level": "error",
+          "options": { "maxLines": 100, "skipBlankLines": true }
+        },
+        "noImplicitCoercions": "error",
+        "useMaxParams": "error"
+      },
+      "correctness": {
+        // Bundler resolution: TS imports carry no extension.
+        "useImportExtensions": "off",
+        // False positives on the repo's own named exports, through `@/` and
+        // relative paths alike. tsc already fails on a bad import.
+        "noUnresolvedImports": "off"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useAwaitThenable": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "performance": {
+        "noReExportAll": "error"
+      },
+      "style": {
+        "noExcessiveLinesPerFile": "error",
+        // Env is read once, in the validated env module.
+        "noProcessEnv": "error",
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": { "style": "type" }
+        }
+      },
+      "suspicious": {
+        "noConsole": { "level": "error", "options": { "allow": ["error"] } },
+        // Next sets NEXT_PHASE and NEXT_RUNTIME itself.
+        "noUndeclaredEnvVars": {
+          "level": "error",
+          "options": { "allowedEnvVars": ["NEXT_PHASE", "NEXT_RUNTIME"] }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      // vitest runs with `globals: true` (vitest.config.ts).
+      "includes": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/*.test-d.ts",
+        "**/tests/**"
+      ],
+      "javascript": {
+        "globals": [
+          "afterAll",
+          "afterEach",
+          "beforeAll",
+          "beforeEach",
+          "describe",
+          "expect",
+          "expectTypeOf",
+          "it",
+          "test",
+          "vi"
+        ]
+      }
+    },
+    {
+      // A type test may need an interface to check how interfaces behave, and
+      // a module augmentation (next-intl's AppConfig) merges only into one.
+      "includes": ["**/*.test-d.ts", "src/features/i18n/app-config.d.ts"],
+      "linter": {
+        "rules": { "style": { "useConsistentTypeDefinitions": "off" } }
+      }
+    },
+    {
+      // The places allowed to touch process.env, print, and run long.
+      "includes": [
+        "**/env.ts",
+        "**/environment.ts",
+        "**/*-environment.ts",
+        // Next's instrumentation picks its runtime by NEXT_RUNTIME, which Next
+        // inlines at build so the other runtime's branch is dropped.
+        "**/instrumentation.ts",
+        "**/scripts/**",
+        "**/*.config.ts",
+        "**/vitest.setup.ts",
+        "**/*.config.mts",
+        "next.config.ts",
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/e2e/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noExcessiveLinesPerFile": "off",
+            "noProcessEnv": "off"
+          },
+          "suspicious": { "noConsole": "off" }
+        }
+      }
+    }
+  ]
+}
