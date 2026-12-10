@@ -1,0 +1,41 @@
+{
+  "Common": {
+    "Error": {
+      "description": "This page stopped unexpectedly.",
+      "reference": "Reference {digest}",
+      "retry": "Try again",
+      "title": "Something went wrong"
+    },
+    "NotFound": {
+      "back": "Back to the start",
+      "lost": "Looks like you lost your way.",
+      "title": "Page not found"
+    },
+    "Offline": {
+      "banner": {
+        "description": "Waiting for the network",
+        "title": "No connection"
+      },
+      "description": "This page needs the network. Check your connection.",
+      "retry": "Try again",
+      "title": "No connection"
+    },
+    "Toast": {
+      "close": "Close notification",
+      "region": "Notifications"
+    }
+  },
+  "Footer": {
+    "email": "Email",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "label": "Contacts",
+    "whatsapp": "WhatsApp"
+  },
+  "Home": {
+    "tagline": "Hand-built valve amplifiers and cabinets."
+  },
+  "Metadata": {
+    "description": "Hand-built valve amplifiers and cabinets from near Bergamo, Italy."
+  }
+}
