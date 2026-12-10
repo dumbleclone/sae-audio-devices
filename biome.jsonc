@@ -16,7 +16,9 @@
   "files": {
     // Written only by the shadcn CLI: formatting it would turn every CLI
     // update into a diff against our own edits. graphify-out is generated.
-    "includes": ["!src/shared/components/ui", "!graphify-out"]
+    // .agents/skills links to .claude/skills, whose skills are installed per
+    // machine, so a fresh clone holds a dangling link.
+    "includes": ["!src/shared/components/ui", "!graphify-out", "!.agents"]
   },
   "linter": {
     "rules": {

@@ -17,3 +17,10 @@ runs:
     - name: Install dependencies
       shell: bash
       run: pnpm install --frozen-lockfile
+    # OpenNext bakes only .env files into the Worker (next-env.mjs): a job's
+    # own env reaches `next build`, never the Worker's runtime, so pages
+    # rendered on request (the 404s) would fail env validation.
+    - name: Runtime environment
+      if: env.SITE_URL != ''
+      shell: bash
+      run: printf 'SITE_URL=%s\nSITE_INDEXING=%s\n' "$SITE_URL" "$SITE_INDEXING" > .env.production.local

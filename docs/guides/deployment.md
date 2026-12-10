@@ -18,6 +18,12 @@ script share one name, as in allonfire. `.github/workflows/ci.yml` runs the same
 on every PR to `dev`, so a PR that would break the limit is red before it
 lands.
 
+The Worker reads `SITE_URL` and `SITE_INDEXING` at runtime only from `.env`
+files that OpenNext bakes in at build (`next-env.mjs`), never from the job's
+own env. So `.github/actions/setup` writes them to `.env.production.local`
+whenever the job sets `SITE_URL`; without it every page rendered on request,
+such as a 404, fails env validation with a 500.
+
 ## One-time Cloudflare setup
 
 Done by Iso, by hand. An agent never runs these.
