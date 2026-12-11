@@ -14,3 +14,19 @@ export const localePath = (locale: Locale, path = "") => {
   }
   return path === "" ? METADATA.PATH.ROOT : path;
 };
+
+/**
+ * The address of one of `routing.pathnames` in `locale`, as a visitor's
+ * address bar shows it, its params filled.
+ */
+export const address = (
+  pathname: keyof typeof routing.pathnames,
+  locale: Locale,
+  params: Readonly<Record<string, string>> = {}
+) => {
+  let path: string = routing.pathnames[pathname][locale];
+  for (const [name, value] of Object.entries(params)) {
+    path = path.replace(`[${name}]`, value);
+  }
+  return localePath(locale, path === METADATA.PATH.ROOT ? "" : path);
+};

@@ -6,17 +6,39 @@
    padded. */
 :root {
   --page-gutter: 1.5rem;
+  /* A step over allonfire's form width (max-w-5xl): no page is wider, and past
+     it the header's contents keep to it too. */
+  --page-width: 64rem;
   --gutter-top: max(var(--page-gutter), env(safe-area-inset-top, 0px));
   --gutter-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
   --gutter-bottom: max(var(--page-gutter), env(safe-area-inset-bottom, 0px));
   --gutter-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
+  /* The site's header: the notch, then a bar that centres its row, and its
+     border (allonfire's frame bar). */
+  --header-height: calc(env(safe-area-inset-top, 0px) + 4.5rem + 1px);
 }
 
-/* The page's base layer (allonfire's ui base, without its toasts and
-   scrollbar rules). */
+/* A desktop is read from further off: everything a little larger. A share of
+   the reader's own size, so their setting still holds. */
+@media (width >= 64rem) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+/* The page's base layer (allonfire's ui base, without its toasts). */
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  /* No scrollbar is drawn; wheel, touch and keys still scroll. */
+  * {
+    scrollbar-width: none;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
   }
 
   /* The page's ground on the root too, never transparent: iOS Safari tints
@@ -33,6 +55,12 @@
   h2,
   h3 {
     font-family: var(--font-heading);
+  }
+
+  /* A control scrolled to by the keyboard stops under the sticky header, not
+     behind it. */
+  :focus-visible {
+    scroll-margin-top: var(--header-height);
   }
 
   /* Tailwind v4's preflight dropped `cursor: pointer` from buttons. */

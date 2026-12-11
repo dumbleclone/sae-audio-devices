@@ -2,7 +2,8 @@ import { fileURLToPath } from "node:url";
 import { expect, type Page, test } from "@playwright/test";
 import { E2E } from "./constants/e2e";
 import {
-  appRoutes,
+  ADDRESS,
+  appPages,
   notch,
   outsideSafeArea,
   SAFE_AREA,
@@ -15,13 +16,6 @@ import {
 // turned sideways. There is no sign-in and no menu drawer here.
 
 const APP_DIR = fileURLToPath(new URL("../src/app", import.meta.url));
-/** Each page's address, under the default language (`/[locale]` dropped). */
-const LOCALE = /^\/\[locale\]/;
-/** An address for each page whose path has a param; a new one fails until it has its own here. */
-const ADDRESS: Readonly<Record<string, string>> = {
-  "/[...rest]": "/nowhere",
-};
-
 const SCREENS = [
   {
     insets: SAFE_AREA.INSETS.UPRIGHT,
@@ -40,12 +34,28 @@ const NAVIGATING = ["the page is still navigating"];
 const outside = (page: Page, insets: SafeAreaInsets) =>
   outsideSafeArea(page, insets).catch(() => NAVIGATING);
 
-const pages = appRoutes(APP_DIR).map(
-  ({ path }) => path.replace(LOCALE, "") || "/"
-);
+const pages = appPages(APP_DIR);
 
 test("finds the site's pages", CHROMIUM, () => {
   expect(pages).toContain("/");
+});
+
+test("the footer ends above the home indicator", CHROMIUM, async ({ page }) => {
+  const { HEIGHT, WIDTH } = E2E.VIEWPORT.PHONE;
+  const insets = SAFE_AREA.INSETS.UPRIGHT;
+  await page.setViewportSize({ height: HEIGHT, width: WIDTH });
+  await notch(page, insets);
+  await page.goto("/");
+  const links = page.getByRole("contentinfo").getByRole("link");
+  await links.last().scrollIntoViewIfNeeded();
+  await page.evaluate(() =>
+    window.scrollTo({ behavior: "instant", top: document.body.scrollHeight })
+  );
+  const box = await links.last().boundingBox();
+  // Whole pixels: a fraction of layout rounding is not under the indicator.
+  expect(
+    Math.floor((box?.y ?? HEIGHT) + (box?.height ?? 0))
+  ).toBeLessThanOrEqual(HEIGHT - insets.bottom);
 });
 
 for (const { insets, name, size } of SCREENS) {

@@ -12,7 +12,9 @@ const prune = async (dir: string, keep: ReadonlySet<string>) => {
   const files = await readdir(dir, { recursive: true });
   await Promise.all(
     files
-      .filter((file) => file.endsWith(".avif") && !keep.has(file))
+      .filter(
+        (file) => file.endsWith(`.${MEDIA.AVIF.EXTENSION}`) && !keep.has(file)
+      )
       // `force`: macOS drops a `._` sidecar along with its file.
       .map((file) => rm(join(dir, file), { force: true }))
   );

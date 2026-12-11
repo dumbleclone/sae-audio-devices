@@ -2,11 +2,11 @@
 
 The site runs on the Cloudflare Workers free plan through OpenNext:
 
-- Every route is built ahead of time with `generateStaticParams`. The one
-  exception is the catch-all `[locale]/[...rest]`, which answers any path no
-  page claims with the localized 404. Its paths cannot be listed ahead of
-  time, so the Worker renders it on demand; it reads and writes nothing, so it
-  needs no cache or binding.
+- Every route is built ahead of time with `generateStaticParams`. What cannot
+  be listed ahead of time the Worker renders on demand, only to answer the
+  localized 404: the catch-all `[locale]/[...rest]`, for any path no page
+  claims, and a `[model]` page asked for a slug it does not have. Neither reads
+  nor writes anything, so neither needs a cache or binding.
 - The incremental cache is the read-only `staticAssetsIncrementalCache`.
 - There is no KV, D1, Durable Object, R2 incremental cache or queue.
 

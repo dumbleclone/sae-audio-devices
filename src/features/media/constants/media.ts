@@ -19,7 +19,7 @@ export const MEDIA = {
    * allonfire's `IMAGE.FORMAT.QUALITY`: AVIF 64 looks like JPEG 80, at
    * roughly a third of WebP 90's size.
    */
-  AVIF: { QUALITY: 64 },
+  AVIF: { EXTENSION: "avif", QUALITY: 64 },
   /**
    * allonfire's `IMAGE.BLUR`: what next/image shows while a picture loads, a
    * tiny WebP as a data URL in the manifest.
@@ -35,6 +35,17 @@ export const MEDIA = {
   CACHE: {
     CONTROL: `public, max-age=${UNIT.DAYS_PER_YEAR * UNIT.SECONDS_PER_DAY}, immutable`,
   },
+  /**
+   * Backgrounds removed on the Mac by rembg, run through `uvx`: nothing is
+   * uploaded and nothing is added to package.json. A cut-out is a new
+   * original, named `<stem><SUFFIX>`, beside its photo.
+   */
+  CUTOUT: {
+    MODEL: "birefnet-general",
+    PACKAGE: "rembg[cli,cpu]==2.0.91",
+    PYTHON: "3.12",
+    SUFFIX: "-cutout",
+  },
   DEFAULT: {
     /** Sergio's originals: on disk, never committed (.gitignore). */
     INPUT_DIR: "assets-sergio",
@@ -43,6 +54,10 @@ export const MEDIA = {
   EXTENSION: {
     audio: ["aac", "m4a"],
     image: ["jpeg", "jpg", "png"],
+  },
+  FOLDER: {
+    /** Not read by `media:images`: one folder deeper than it looks. */
+    UNPUBLISHED: "unpublished",
   },
   /** Files at the input root, outside any Model folder. */
   GROUP: { MISC: "misc" },

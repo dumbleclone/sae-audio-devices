@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ROUTE } from "../src/features/i18n/constants/route";
 import { routing } from "../src/features/i18n/routing";
 import EN from "../src/features/i18n/translations/en.json" with {
   type: "json",
@@ -9,7 +10,8 @@ import IT from "../src/features/i18n/translations/it.json" with {
 import { METADATA } from "../src/features/metadata/constants/metadata";
 import { HTTP } from "../src/shared/constants/http";
 import { SITE } from "../src/shared/constants/site";
-import { localePath, localeSegment } from "./utils/locale-path";
+import { address, localePath, localeSegment } from "./utils/locale-path";
+import { expectNotFound } from "./utils/not-found";
 
 const EN_HOME = localePath("en");
 
@@ -51,11 +53,7 @@ test.describe("an English browser", () => {
 
 for (const path of ["/xx/foo", "/foo.png"]) {
   test(`${path} answers the localized 404`, async ({ page }) => {
-    const response = await page.goto(path);
-    expect(response?.status()).toBe(HTTP.STATUS.NOT_FOUND);
-    await expect(
-      page.getByRole("heading", { name: IT.Common.NotFound.title })
-    ).toBeVisible();
+    await expectNotFound(page, path, IT.Common.NotFound.title);
   });
 }
 
@@ -70,6 +68,25 @@ test("an English 404 speaks English, names the tab and links back to Home", asyn
   await expect(page).toHaveTitle(new RegExp(EN.Common.NotFound.title));
   await page.getByRole("link", { name: EN.Common.NotFound.back }).click();
   await expect(page).toHaveURL(EN_HOME);
+});
+
+test("serves translated addresses", async ({ page }) => {
+  const italian = await page.goto(address(ROUTE.LAB.PATH, "it"));
+  expect(italian?.status()).toBe(HTTP.STATUS.OK);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    IT.Lab.title
+  );
+  const english = await page.goto(address(ROUTE.LAB.PATH, "en"));
+  expect(english?.status()).toBe(HTTP.STATUS.OK);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    EN.Lab.title
+  );
+});
+
+test("sends an internal address to its Italian one", async ({ page }) => {
+  // The internal path, as a visitor who types it would.
+  await page.goto(ROUTE.CONTACT.PATH);
+  await expect(page).toHaveURL(address(ROUTE.CONTACT.PATH, "it"));
 });
 
 test("every page carries the security headers and noindex off production", async ({

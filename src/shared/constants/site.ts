@@ -1,3 +1,6 @@
+/** Sergio's mobile: country, operator, number. */
+const PHONE = ["39", "328", "9231104"] as const;
+
 /** Who the site is for and how a visitor reaches Sergio. */
 export const SITE = {
   CONTACT: {
@@ -6,8 +9,11 @@ export const SITE = {
      * Email Routing (docs/guides/deployment.md, Before going live).
      */
     EMAIL: "info@sae-audio.it",
-    /** Sergio's mobile, also his WhatsApp, as wa.me wants it: no + or spaces. */
-    WHATSAPP_NUMBER: "393289231104",
+    /** The mobile as a page writes it. */
+    PHONE_LABEL: `+${PHONE.join(" ")}`,
+    PHONE_URL: `tel:+${PHONE.join("")}`,
+    /** The same mobile, also his WhatsApp, as wa.me wants it: no + or spaces. */
+    WHATSAPP_URL: `https://wa.me/${PHONE.join("")}`,
   },
   NAME: "SAE Audio Devices",
   /** The link-preview image's alt, as allonfire's apps keep one per app. */

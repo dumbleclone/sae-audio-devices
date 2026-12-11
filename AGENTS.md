@@ -6,7 +6,7 @@ file gains a line only when every edit needs it.
 | When you work on | Read |
 |---|---|
 | agent files, skills, MCP | `docs/guides/tooling.md` |
-| any code | `docs/guides/conventions.md`, `docs/guides/code-style.md` |
+| any code | `docs/guides/conventions.md`, `docs/guides/code-style.md`, `docs/guides/tooling.md` (Framework skills) |
 | tests | `docs/guides/testing.md` |
 | deploys, Cloudflare, media upload | `docs/guides/deployment.md` |
 

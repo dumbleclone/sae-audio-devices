@@ -15,6 +15,12 @@
       }
     ]
   },
-  // Generated shadcn code and the exFAT AppleDouble twins.
-  "ignorePatterns": ["src/shared/components/ui/**", "**/._*", "graphify-out/**"]
+  // Generated shadcn code, third-party skills and the exFAT AppleDouble twins.
+  "ignorePatterns": [
+    "src/shared/components/ui/**",
+    "**/._*",
+    "graphify-out/**",
+    ".agents/**",
+    ".claude/skills/**"
+  ]
 }

@@ -4,6 +4,8 @@
 
 **Goal:** Turn the empty home page into SAE's bilingual showcase, with a scroll-driven Ultraphonix that opens into its real parts, Model pages, Lab services and contacts.
 
+**Status:** implemented (uncommitted) @ 2026-12-11T11:06:58Z
+
 **Architecture:**
 - Static pages only. Content lives in a `CATALOG` constant (language-neutral facts) and the translation files (words).
 - Photos are cut out on the Mac (rembg), then go through the existing media pipeline (AVIF committed in `public/media/`, served by the site); pages name photos by stem and the manifest supplies the hash.
@@ -15,9 +17,9 @@
 
 ## Before Task 1 (user)
 
-- [ ] The scaffolding plan (`docs/superpowers/plans/2026-12-10-app-scaffolding.md`) is finished, committed and landed on `dev`.
-- [ ] Docker is running: `pnpm static` now lints the workflows in it (`static:workflows`). The implementer never touches the Cloudflare account, and media needs no account step (`docs/adr/0001`).
-- [ ] `uv` is installed (`which uvx`).
+- [x] The scaffolding plan (`docs/superpowers/plans/2026-12-10-app-scaffolding.md`) is finished, committed and landed on `dev` (PR #1, v0.1.0).
+- [x] Docker is running: `pnpm static` now lints the workflows in it (`static:workflows`). The implementer never touches the Cloudflare account, and media needs no account step (`docs/adr/0001`).
+- [x] `uv` is installed (`which uvx`).
 - [x] `assets-sergio` folders and photos are renamed to `<group>/<group>-NN` (owner, 2026-12-10): the Model is Rocker, the cabinets are `cabinet-1x12` and `cabinet-2x12`, the loose photos sit in `misc/`. `assets-sergio/rename-map.json` holds the old names.
 
 ## Global Constraints
@@ -29,13 +31,13 @@
 - A picture of an amplifier never shows an invented, removed or altered part. AI draws only the parts a front photo cannot show (cabinet, valves and transformers, wiring), each checked against Sergio's real photo of that part, and removes a background where the cut-out fails. A part that fails the check is replaced by the real photo of it.
 - The explode is one picture split into its parts, as the reference video shows (<https://www.youtube.com/watch?v=7DuqiSJj5kA>, 00:00 and 02:10): closed, the parts rebuild the real front photo; apart, each carries a leader line, a name and one fact.
 - AI images come from the best image model that runs free in Google AI Studio (the user's choice). Never enable billing.
-- Photos carrying "Clever-Amp" branding or watermark are never listed.
+- Photos carrying "Clover-Amp" branding or watermark are never listed.
 - WCAG 2.2 AA: real headings and text in reading order, visible focus, 44px touch targets, keyboard-complete menus.
 - Worker ≤ 3 MiB gzipped; every page statically generated, only unknown paths render on demand (ADR 0004).
 - Palette and fonts stay as `src/shared/styles/theme.css` has them. The home hero is dark in both themes (`.dark` on its section).
 - Internal routes are English: `/lab`, `/amplifiers`, `/amplifiers/[model]`, `/cabinets`, `/cabinets/[model]`, `/contact`. Italian addresses: `/laboratorio`, `/amplificatori`, `/amplificatori/[model]`, `/cabinet`, `/cabinet/[model]`, `/contatti`.
 - Media is the site's own static files: `pnpm media:images` rewrites `public/media/` and the manifest, and both are committed together. No bucket, no upload, no media URL variable. Layouts and e2e assertions still measure the picture's box (an `aspect-ratio` from the manifest), never a loaded image.
-- Everything `media:images` reads is published and stays in git history. A photo that must not be public (any "Clever-Amp" one) sits one level deeper, in `assets-sergio/<group>/unpublished/`, which the pipeline does not read.
+- Everything `media:images` reads is published and stays in git history. A photo that must not be public (any "Clover-Amp" one) sits one level deeper, in `assets-sergio/<group>/unpublished/`, which the pipeline does not read.
 - A path is never a string literal, tests included: internal paths and Italian addresses live in `ROUTE` (Task 2), e2e composes with `address(...)`.
 - `pnpm static` passes at the end of every task: an export only a test reads yet is tagged `/** @internal */` or accepted in `knip.jsonc` with its reason, and the task that first uses it removes that.
 - Model slugs: `overdrive-special`, `steel-string-singer`, `blue-deluxe`, `ultraphonix`, `rocker`, `dumblelator`, `cabinet-1x12`, `cabinet-2x12`.
@@ -76,24 +78,24 @@
 **Interfaces:**
 - Produces: `PRODUCT.md` and `DESIGN.md`, read by every later UI task; `docs/design/journey.md` with the feeling curve and copy rules.
 
-- [ ] **Step 1: Install impeccable into the project**
+- [x] **Step 1: Install impeccable into the project**
 
 Run: `npx skills add pbakaus/impeccable --skill impeccable`, choosing the project's `.claude/skills/`.
 Expected: `.claude/skills/impeccable/SKILL.md` exists and `.agents/skills/impeccable` resolves to it.
 
-- [ ] **Step 2: Run impeccable `init`**
+- [x] **Step 2: Run impeccable `init`**
 
 Answer from the spec, not from invention: visitors are guitarists; the site shows the work and gets contact; register is brand; mood is a dark, warm workshop; palette and fonts are `theme.css`'s. It writes `PRODUCT.md`.
 
-- [ ] **Step 3: Run impeccable `document`** in scan mode so `DESIGN.md` describes the existing tokens. `theme.css` wins where they disagree.
+- [x] **Step 3: Run impeccable `document`** in scan mode so `DESIGN.md` describes the existing tokens. `theme.css` wins where they disagree.
 
-- [ ] **Step 4: Write `docs/design/journey.md`**
+- [x] **Step 4: Write `docs/design/journey.md`**
 
 Sections, copied from the spec: the "tell someone" sentence; the feeling curve (6 lines); the peak (every part apart and named, longest scroll); the signature move (the amp opens as the visitor reads how it is built); the copy and motion rules from Global Constraints.
 
-- [ ] **Step 5: Add one line under `docs/guides/tooling.md`** saying impeccable owns design work and reads `PRODUCT.md`/`DESIGN.md`.
+- [x] **Step 5: Add one line under `docs/guides/tooling.md`** saying impeccable owns design work and reads `PRODUCT.md`/`DESIGN.md`.
 
-- [ ] **Step 6: Verify**
+- [x] **Step 6: Verify**
 
 Run: `pnpm static`
 Expected: exit 0.
@@ -117,7 +119,7 @@ This is the riskiest piece (the proxy rewrite on OpenNext, ADR 0002), so it come
   - `CATALOG.SERVICES = ["build","repair","powerScaler","cabinets","pedals","pickups","bias","recone"] as const`;
   - `address(pathname: keyof typeof routing.pathnames, locale: Locale, params?: Record<string, string>): string` added to the existing `e2e/utils/locale-path.ts`: the translated path from `routing.pathnames`, served through its `localePath`.
 
-- [ ] **Step 1: Write the failing e2e cases in `e2e/routing.spec.ts`**
+- [x] **Step 1: Write the failing e2e cases in `e2e/routing.spec.ts`**
 
 ```ts
 test("serves translated addresses", async ({ page }) => {
@@ -135,26 +137,26 @@ test("sends an internal address to its Italian one", async ({ page }) => {
 });
 ```
 
-- [ ] **Step 2: Run it to see it fail**
+- [x] **Step 2: Run it to see it fail**
 
 Run: `pnpm test:e2e e2e/routing.spec.ts --project=chromium`
 Expected: FAIL (404).
 
-- [ ] **Step 3: Add `pathnames` to `routing.ts` and type the metadata helpers with `AppHref`**
+- [x] **Step 3: Add `pathnames` to `routing.ts` and type the metadata helpers with `AppHref`**
 
 Read the installed next-intl docs for `pathnames` first. `src/proxy.ts` does not change.
 
-- [ ] **Step 4: Build the Lab and Contacts pages**
+- [x] **Step 4: Build the Lab and Contacts pages**
 
 Both are Server Components inside `Page`, with `generateMetadata` calling `pageMetadata`. Lab lists `CATALOG.SERVICES` from `Lab.services.<key>`, copy from `docs/content.md` "Lab services". Contacts shows phone (`tel:+` + `SITE.CONTACT.WHATSAPP_NUMBER`), the phone also being WhatsApp, and `ContactLinks`. No form. Sitemap lists `ROUTE.HOME`, `ROUTE.LAB`, `ROUTE.CONTACT`.
 
-- [ ] **Step 5: Prove it on the Worker**
+- [x] **Step 5: Prove it on the Worker**
 
 Run: `pnpm build:worker && pnpm test:e2e e2e/routing.spec.ts`
 Expected: PASS on all four projects, and the size check passes.
 If the rewrite fails only on the Worker: stop, show the user the failure and ADR 0002's fallback (now with one `next.config.ts` rewrite per translated address). Do not switch silently.
 
-- [ ] **Step 6: Run `pnpm static && pnpm test`** (includes `static:i18n`). Expected: exit 0.
+- [x] **Step 6: Run `pnpm static && pnpm test`** (includes `static:i18n`). Expected: exit 0.
 
 ---
 
@@ -177,7 +179,7 @@ If the rewrite fails only on the Worker: stop, show the user the failure and ADR
   - `modelBySlug(slug: string, kinds: readonly ModelKind[])`: the Model with its slug, or `undefined`.
   - Translations `Models.<slug>.summary` and `Models.<slug>.features.<key>`, spec labels `Specs.<SpecKey>`, `Kind.<kind>`.
 
-- [ ] **Step 1: Write the failing test (`// @module-tag unit`)**
+- [x] **Step 1: Write the failing test (`// @module-tag unit`)**
 
 ```ts
 it("lists amplifiers and accessories together, cabinets apart", () => {
@@ -199,9 +201,9 @@ it("has words for every Model in both languages", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `pnpm vitest run src/features/catalog`. Expected: FAIL.
+- [x] **Step 2: Run** `pnpm vitest run src/features/catalog`. Expected: FAIL.
 
-- [ ] **Step 3: Fill `CATALOG.MODEL`** from `docs/content.md`'s Amplifiers and Cabinets tables. Only numbers, units and valve names go in `specs`, no words ("optional" and "or" are the label's job: `Specs.mainsOption` says it in each language); prose (reverb, filters, Fender 5E3 modification, closed or semi open back) goes in the translations. A fact the document does not give gets no row (Ultraphonix has no `mains`). `overdrive-special` takes photos from groups `overdrive-special` and `bluesmaster`.
+- [x] **Step 3: Fill `CATALOG.MODEL`** from `docs/content.md`'s Amplifiers and Cabinets tables. Only numbers, units and valve names go in `specs`, no words ("optional" and "or" are the label's job: `Specs.mainsOption` says it in each language); prose (reverb, filters, Fender 5E3 modification, closed or semi open back) goes in the translations. A fact the document does not give gets no row (Ultraphonix has no `mains`). `overdrive-special` takes photos from groups `overdrive-special` and `bluesmaster`.
 
 Front photos (original file names, as stems):
 
@@ -218,7 +220,7 @@ Front photos (original file names, as stems):
 
 `gallery` stays empty until Task 4.
 
-- [ ] **Step 4: Run** `pnpm vitest run src/features/catalog && pnpm static`. Expected: PASS.
+- [x] **Step 4: Run** `pnpm vitest run src/features/catalog && pnpm static`. Expected: PASS.
 
 ### Task 4: Cut-outs, layer crops and curated galleries
 
@@ -247,7 +249,7 @@ Every layer is the whole master canvas, so the parts stack at the same place wit
 | VALVES | AI (Task 5) | none | `hero-valves` |
 | WIRING | AI (Task 5) | none | `hero-wiring` |
 
-- [ ] **Step 1: Write failing tests (`// @module-tag unit`)**
+- [x] **Step 1: Write failing tests (`// @module-tag unit`)**
 
 ```ts
 it("runs the pinned rembg through uvx", () => {
@@ -267,29 +269,29 @@ it("keeps the canvas size and clears everything outside the box", async () => {
 ```
 and for `mediaImageKey`, with the manifest stubbed: returns `x-abcdef12` for stem `x`; stem `x` does not match key `x-cutout-abcdef12`; a missing stem throws.
 
-- [ ] **Step 2: Run** `pnpm test:unit`. Expected: FAIL.
+- [x] **Step 2: Run** `pnpm test:unit`. Expected: FAIL.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 `pnpm media:cutout` reads the originals, **bakes EXIF orientation with sharp before rembg** (rembg ignores it), and writes PNGs beside the originals in `assets-sergio/` (gitignored): the hero's head, grille and panel as `ultraphonix/hero-<layer>.png` (cut or masked from the master, which it crops with `HERO.MASTER.BOX`), every other listed photo as `<FOLDER>/<stem>-cutout.png`. The list is each Model's front photo plus any gallery entry whose stem ends in `-cutout`. It skips an output that already exists, and finds the original of a `-cutout` stem by dropping the suffix. Interiors and details are never listed.
 
-- [ ] **Step 4: Run it and look at every cut**
+- [x] **Step 4: Run it and look at every cut**
 
 Run: `pnpm media:cutout`
 Then build a contact sheet of all cut-outs on a magenta ground in the scratchpad and read it. A cut that eats part of an amp or cabinet is deleted and that photo is listed without `-cutout`. Show the user the sheet.
 
-- [ ] **Step 5: Curate the galleries**
+- [x] **Step 5: Curate the galleries**
 
-For each Model propose 4 to 10 photos (front, back, angle, inside) as a contact sheet and ask the user to approve or swap. Never a "Clever-Amp" one. Write the approved `PhotoRef`s into `CATALOG`, point `front` at the `-cutout` stem where the cut passed, then run `pnpm media:cutout` again for any gallery `-cutout` and check those cuts too.
+For each Model propose 4 to 10 photos (front, back, angle, inside) as a contact sheet and ask the user to approve or swap. Never a "Clover-Amp" one. Write the approved `PhotoRef`s into `CATALOG`, point `front` at the `-cutout` stem where the cut passed, then run `pnpm media:cutout` again for any gallery `-cutout` and check those cuts too.
 
-- [ ] **Step 6: Generate the manifest**
+- [x] **Step 6: Generate the manifest**
 
 First move every photo that must not be public into `<group>/unpublished/` and show the user the list: all the others get published, listed in the catalog or not.
 
 Run: `pnpm media:images`
 Expected: `public/media/<group>/` holds the AVIF and the manifest names them. Leave both for the user to commit together.
 
-- [ ] **Step 7: Verify**
+- [x] **Step 7: Verify**
 
 Run: `pnpm test && pnpm static`
 Add to `models.test.ts`: every `front` and `gallery` ref resolves with `mediaImageKey`. Expected: PASS.
@@ -309,7 +311,7 @@ The front photo gives the head, grille and panel for real. Cabinet, valves and w
 
 With the user, in their signed-in Google AI Studio, choose the best image model that runs with no billing. Nano Banana 3 is the one that splits layers natively, and Google's docs say AI Studio needs a paid key or a Pro or Ultra plan for it, so check what the account really offers. If AI Studio has no free image model, use the Gemini app's free quota. Never enable billing. Record the model and date in the doc.
 
-- [ ] **Step 2: Write `docs/design/ai-prompts.md`** with these prompts. Inputs: the master canvas first, then the real reference photo.
+- [x] **Step 2: Write `docs/design/ai-prompts.md`** with these prompts. Inputs: the master canvas first, then the real reference photo.
 
 First, once, with the master alone (use the result only if the model returns real separate parts):
 > Unstack this image. Put each visual element on its own transparent layer, positioned exactly where it appears in the original.
@@ -347,9 +349,9 @@ Cut the green with `rembg i`, pad to the master's aspect ratio without upscaling
   - `SiteHeader()` (Server Component) passing `{ name, slug, kind }[]` to the client menus;
   - `localizedHref(pathname: string, params: Record<string, string | string[] | undefined>): AppHref` for the language switch, narrowing without casts.
 
-- [ ] **Step 1: Add the primitives**: `pnpm exec shadcn add navigation-menu sheet dropdown-menu`. Fix compiler errors as the scaffolding did for generated files.
+- [x] **Step 1: Add the primitives**: `pnpm exec shadcn add navigation-menu sheet dropdown-menu`. Fix compiler errors as the scaffolding did for generated files.
 
-- [ ] **Step 2: Write the failing `e2e/header.spec.ts`**
+- [x] **Step 2: Write the failing `e2e/header.spec.ts`**
 
 Assertions:
 - desktop: the Amplifiers trigger opens with Enter, lists the six names with `Kind.accessory` above Dumblelator, Escape closes and returns focus;
@@ -359,13 +361,13 @@ Assertions:
 
 Run: `pnpm test:e2e e2e/header.spec.ts --project=chromium`. Expected: FAIL.
 
-- [ ] **Step 3: Build the header**
+- [x] **Step 3: Build the header**
 
 Menu order: Home, Lab, Amplifiers (drop-down), Cabinets (drop-down), Contacts; no Audio-video. The logo links home. The header is sticky, takes `--gutter-top`, `--gutter-left` and `--gutter-right`, and publishes its height as `--header-height`; the wrapper under it resets `--gutter-top` to `--page-gutter` so pages do not pad the notch twice. Touch targets 44px.
 
-- [ ] **Step 4: Move the logo out of Home** and update `e2e/home.spec.ts` to find it in the `banner` role.
+- [x] **Step 4: Move the logo out of Home** and update `e2e/home.spec.ts` to find it in the `banner` role.
 
-- [ ] **Step 5: Run** `pnpm test:e2e e2e/header.spec.ts e2e/safe-area.spec.ts && pnpm static`. Expected: PASS.
+- [x] **Step 5: Run** `pnpm test:e2e e2e/header.spec.ts e2e/safe-area.spec.ts && pnpm static`. Expected: PASS.
 
 ### Task 7: The exploding Ultraphonix
 
@@ -377,7 +379,7 @@ Menu order: Home, Lab, Amplifiers (drop-down), Cabinets (drop-down), Contacts; n
 - Consumes: `HERO`, `mediaImageKey`, `findMediaImageKey`, `MediaImage`.
 - Produces: `HomeHero()` (Server Component, `Page as="section"` with `dark` and `min-h-0`, so it keeps the safe-area gutters; no client JavaScript).
 
-- [ ] **Step 1: Add the copy** to `it.json` under `Home.hero.<beat>.{title,body}` (eyebrow only on `intro`), then English from it.
+- [x] **Step 1: Add the copy** to `it.json` under `Home.hero.<beat>.{title,body}` (eyebrow only on `intro`), then English from it.
 
 | beat | title | body (it) |
 |---|---|---|
@@ -396,7 +398,7 @@ Eyebrow: `Bergamo, dal 2008`. Each part has a name, and a fact where `docs/conte
 | panel | Pannello comandi | Due canali in bridge, riverbero |
 | grille | Tela | none |
 
-- [ ] **Step 2: Write the failing `e2e/hero.spec.ts`**
+- [x] **Step 2: Write the failing `e2e/hero.spec.ts`**
 
 Cases (measure the layers' boxes, never loaded pictures):
 - reduced motion: the four headings are in order, every part name is visible (the cabinet's only when `findMediaImageKey(HERO.GROUP, HERO.LAYER.CABINET.STEM)` resolves), the stage's computed `position` is not `sticky`, and no two part pictures overlap;
@@ -407,9 +409,9 @@ Cases (measure the layers' boxes, never loaded pictures):
 
 Run: `pnpm test:e2e e2e/hero.spec.ts --project=chromium`. Expected: FAIL.
 
-- [ ] **Step 3: Build the still version first** (base styles, no motion): the head, then the parts pulled apart in one column, each with its leader line, name and fact, beats below. This is what old browsers and reduced motion get.
+- [x] **Step 3: Build the still version first** (base styles, no motion): the head, then the parts pulled apart in one column, each with its leader line, name and fact, beats below. This is what old browsers and reduced motion get.
 
-- [ ] **Step 4: Add the motion in `explode.css`**
+- [x] **Step 4: Add the motion in `explode.css`**
 
 Layout: from `lg`, text column 42% and sticky stage 58% under the header; below `lg`, stage first (`height: clamp(18rem, 48svh, 26rem)`, opaque ground) and the text scrolling under it. Beats are plain flow blocks `clamp(24rem, 80svh, 44rem)` tall, the peak beat (`wiring`) the tallest. Every viewport unit sits between `rem` bounds (`code-style.md`, iOS Safari), and colours mix `in srgb`. All layers sit at `inset: 0` in one box with the master canvas's `aspect-ratio`, so closed they rebuild the photo. Behind the amp, the Model's name in huge Russo One (`aria-hidden`, from `CATALOG`) moves slower than any part, so the cabinet passes in front of it. Leader lines and labels hang from each layer's `ANCHOR` and travel with it.
 
@@ -436,11 +438,11 @@ The contract:
 
 Every layer follows the same stops. Starting travel: cabinet -34cqh, valves -18cqh, wiring 0, panel +18cqh, grille +30cqh. The head fades out from 6% to 14% and back from 88% to 94%, while the parts stacked under it give the same picture. Leader lines, names and facts fade in from 32% to 40%. A radial glow plane behind moves -6cqh, slower than any part. Tune travel on screenshots; keep the stops.
 
-- [ ] **Step 5: Images.** The head is the page's `lcp` `MediaImage`; layers pass `sizes="(min-width: 64rem) 40vw, 80vw"`. Alt text comes from `Home.parts`.
+- [x] **Step 5: Images.** The head is the page's `lcp` `MediaImage`; layers pass `sizes="(min-width: 64rem) 40vw, 80vw"`. Alt text comes from `Home.parts`.
 
-- [ ] **Step 6: Run** `pnpm test:e2e e2e/hero.spec.ts e2e/safe-area.spec.ts && pnpm static`. Expected: PASS on all projects.
+- [x] **Step 6: Run** `pnpm test:e2e e2e/hero.spec.ts e2e/safe-area.spec.ts && pnpm static`. Expected: PASS on all projects.
 
-- [ ] **Step 7: Look at it.** Screenshot six scroll positions at 1440x900 and 390x844 on `pnpm preview`, read them, fix overlaps and unreadable labels, then run impeccable `critique` on `src/features/hero/components/home-hero.tsx` and apply what the journey doc supports. Show the user.
+- [x] **Step 7: Look at it.** Screenshot six scroll positions at 1440x900 and 390x844 on `pnpm preview`, read them, fix overlaps and unreadable labels, then run impeccable `critique` on `src/features/hero/components/home-hero.tsx` and apply what the journey doc supports. Show the user.
 
 ---
 
@@ -457,17 +459,17 @@ Every layer follows the same stops. Starting travel: cabinet -34cqh, valves -18c
   - `ModelCard({ slug, ...props }: { slug: ModelSlug } & ComponentProps<"article">)`: picture, name as heading, `specs.power` when present, one link covering the card;
   - classes `.reveal` and `.tilt`.
 
-- [ ] **Step 1: Write the failing e2e**: after the hero, in order: `h2` Lab services (link to `/laboratorio`), `h2` amplifiers with six cards, `h2` cabinets with two, a contact block with the `tel:` and `mailto:` links, then `contentinfo`. With reduced motion every card has `opacity: 1` without scrolling to it.
+- [x] **Step 1: Write the failing e2e**: after the hero, in order: `h2` Lab services (link to `/laboratorio`), `h2` amplifiers with six cards, `h2` cabinets with two, a contact block with the `tel:` and `mailto:` links, then `contentinfo`. With reduced motion every card has `opacity: 1` without scrolling to it.
 
-- [ ] **Step 2: Run it.** Expected: FAIL.
+- [x] **Step 2: Run it.** Expected: FAIL.
 
-- [ ] **Step 3: Build the sections**, each inside the safe-area gutters (`Page as="section"` or the `--gutter-*` variables), and `motion.css`:
+- [x] **Step 3: Build the sections**, each inside the safe-area gutters (`Page as="section"` or the `--gutter-*` variables), and `motion.css`:
   - `.reveal`, inside `@supports` and no-preference: `view()` timeline, `animation-range: entry 0% cover 25%`, opacity 0 to 1 and `translateY(1.5rem)` to 0;
   - `.tilt`, under `(hover: hover)` and no-preference: on `:hover` and `:focus-within`, `perspective(900px) rotateX(3deg) rotateY(-4deg)` and the picture `scale(1.04)`, 300ms. Focus also shows the ring.
 
 The page ends on the contact block, large and calm, before the footer.
 
-- [ ] **Step 4: Run** `pnpm test:e2e e2e/home-sections.spec.ts e2e/home.spec.ts e2e/safe-area.spec.ts && pnpm static`. Expected: PASS.
+- [x] **Step 4: Run** `pnpm test:e2e e2e/home-sections.spec.ts e2e/home.spec.ts e2e/safe-area.spec.ts && pnpm static`. Expected: PASS.
 
 ### Task 9: Index and Model pages with the photo morph
 
@@ -483,24 +485,24 @@ The page ends on the contact block, large and calm, before the footer.
   - `SpecTable({ specs })`: a `dl`, one row per present key;
   - `PhotoGallery({ photos }: { photos: readonly PhotoRef[] })`.
 
-- [ ] **Step 1: Write the failing `e2e/models.spec.ts`**
+- [x] **Step 1: Write the failing `e2e/models.spec.ts`**
 
 - `address(ROUTE.AMPLIFIERS.MODEL.PATH, "it", { model: "ultraphonix" })`: `h1` is the catalog's name, a `dl` with `Specs.power` and no `Specs.mains` row, no text "undefined", a contact link to WhatsApp;
 - a cabinet under amplifiers, an amplifier under cabinets and an unknown slug (composed with `address`): status `HTTP.STATUS.NOT_FOUND` and the localized not-found heading;
 - clicking the Ultraphonix card on Home lands on its page (the morph itself is not asserted);
 - the sitemap lists every Model in both languages.
 
-- [ ] **Step 2: Run it.** Expected: FAIL.
+- [x] **Step 2: Run it.** Expected: FAIL.
 
-- [ ] **Step 3: Build the pages**
+- [x] **Step 3: Build the pages**
 
 `generateStaticParams` over `modelsOfKind` for the section; an unknown slug calls `notFound()`, as the catch-all route does. Pictures sit on the page ground, no baked backdrop.
 
-- [ ] **Step 4: Add the morph**
+- [x] **Step 4: Add the morph**
 
 Read `node_modules/next/dist/docs/app/guides/view-transitions.md` (steps 1 and "Respecting reduced motion"). Wrap the card picture and the Model page's front picture in `<ViewTransition name={`model-${slug}`} share="morph" default="none">`; put `::view-transition-group(.morph) { animation-duration: 400ms; }` and the reduced-motion rule in `motion.css`.
 
-- [ ] **Step 5: Run** `pnpm test:e2e e2e/models.spec.ts e2e/header.spec.ts e2e/safe-area.spec.ts && pnpm build:worker && pnpm static`. Expected: PASS and the Worker under 3 MiB.
+- [x] **Step 5: Run** `pnpm test:e2e e2e/models.spec.ts e2e/header.spec.ts e2e/safe-area.spec.ts && pnpm build:worker && pnpm static`. Expected: PASS and the Worker under 3 MiB.
 
 ---
 
@@ -512,24 +514,24 @@ Read `node_modules/next/dist/docs/app/guides/view-transitions.md` (steps 1 and "
 - Create: `e2e/a11y.spec.ts`
 - Modify: `package.json` (`@axe-core/playwright` ^4.14.1), `docs/content.md` (Open points), whatever the audits find
 
-- [ ] **Step 1: Write `e2e/a11y.spec.ts`**
+- [x] **Step 1: Write `e2e/a11y.spec.ts`**
 
 For every page from `appRoutes` (with `ADDRESS` from `e2e/utils/safe-area.ts`), in both languages for Home and one Model page:
 - axe with tags `wcag2a`, `wcag2aa`, `wcag22aa` reports no violation, in `colorScheme` light and dark;
 - at 320px width, `document.documentElement.scrollWidth <= clientWidth`;
 - exactly one `h1`, and headings never skip a level.
 
-- [ ] **Step 2: Run it** and fix each violation at its source. Never disable a rule.
+- [x] **Step 2: Run it** and fix each violation at its source. Never disable a rule.
 
-- [ ] **Step 3: Keyboard pass**: Tab through Home, a drop-down, the drawer and one Model page; focus is always visible and never hidden under the sticky header (`scroll-margin-top: var(--header-height)`).
+- [x] **Step 3: Keyboard pass**: Tab through Home, a drop-down, the drawer and one Model page; focus is always visible and never hidden under the sticky header (`scroll-margin-top: var(--header-height)`).
 
-- [ ] **Step 4: Run impeccable `audit`, then `polish`**, on `src/features` and `src/app`. Apply findings that the journey doc and Global Constraints support; list the rest to the user.
+- [x] **Step 4: Run impeccable `audit`, then `polish`**, on `src/features` and `src/app`. Apply findings that the journey doc and Global Constraints support; list the rest to the user.
 
-- [ ] **Step 5: Feel check** (scroll-craft `feel.md` §6): scroll Home once, top to bottom, write one word per section, compare with `docs/design/journey.md`, fix the page where they disagree.
+- [x] **Step 5: Feel check** (scroll-craft `feel.md` §6): scroll Home once, top to bottom, write one word per section, compare with `docs/design/journey.md`, fix the page where they disagree.
 
-- [ ] **Step 6: Record in `docs/content.md` Open points**: Audio-video waits for files and a YouTube link; ask Sergio about "Clever-Amp"; a head photo of one Overdrive Special taken apart would allow a second explode.
+- [x] **Step 6: Record in `docs/content.md` Open points**: Audio-video waits for files and a YouTube link; ask Sergio about "Clover-Amp"; a head photo of one Overdrive Special taken apart would allow a second explode.
 
-- [ ] **Step 7: Final gate**
+- [x] **Step 7: Final gate**
 
 Run: `pnpm check && pnpm build:worker && graphify update .`
 Expected: exit 0.
@@ -577,6 +579,12 @@ Expected: exit 0.
   > Shared instructions go in `AGENTS.md`; each `CLAUDE.md` beside one is only
 - `docs/guides/deployment.md`: applied. Media is committed, no upload step; every account step stays with the user (Before Task 1, Tasks 4, 5).
   > Done by Iso, by hand. An agent never runs these.
+- `docs/design/journey.md`: applied. The feeling curve, the peak and the motion rules shaped the hero, the sections and the feel check (Tasks 7, 8, 10).
+  > - CSS only: no animation library, no animated component registry.
+  > - Everything non-essential sits behind
+- `docs/design/ai-prompts.md`: applied. Written in this run (Task 5); the stand-ins and the hand masks are recorded there.
+  > At most 5 attempts a part.
+- Not applicable: `.claude/skills/vercel-composition-patterns/AGENTS.md`, `.claude/skills/vercel-composition-patterns/README.md`, `.claude/skills/vercel-react-best-practices/AGENTS.md`, `.claude/skills/vercel-react-best-practices/README.md`, `.claude/skills/vercel-react-view-transitions/AGENTS.md`, `.claude/skills/vercel-react-view-transitions/README.md` (vendored text of the skills, applied through the skills themselves: see Framework skills review).
 - Not applicable: `docs/adr/0003-git-hooks-in-husky.md` (no hook changes), `docs/agents/README.md`, `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md` (the plan files no GitHub issues).
 
 ## Compliance review
@@ -602,3 +610,80 @@ Reviewer: fresh subagent
 
 - [x] Revision after the reference video: hero tasks 4, 5 and 7 now split one master picture into parts; self-checked against the guides, no second fresh review
 - [x] Revision after the scaffolding moved media from R2 to committed static files (ADR 0001): constraints, Review Focus 2, tasks 4 and 5 and the quotes updated; the review items above that name `media:upload` are history; self-checked, no second fresh review
+
+Implementation review (2026-12-11), one fresh subagent over the whole diff:
+
+- [x] `dumblelator-02`, a second "Clover-Amp" photo, was listed; unlisted, set aside and republished
+- [x] hero callouts cut off at tablet and laptop sizes; narrower box and labels, tested at five sizes
+- [x] two `biome-ignore`; conventions.md, "Never add a `biome-ignore`"; `inSequence`
+- [x] blocked-picture test could not fail; asserts visibility, Model page case added
+- [x] an interrupted cut was kept as finished; written aside and renamed
+- [x] hand masks recorded only in the ledger; ai-prompts.md and deployment.md
+- [x] blur placeholder painted dark boxes behind cut-outs; `MediaImage` `cutout`
+- [x] part facts gone on a narrow pinned stage; read out there, not drawn (no room), drawn when still
+- [x] speakers overstated; label now says mainly (docs/content.md)
+- [x] gallery alt text said nothing; code-style.md, "`alt` text says what the picture shows"; a `view` per photo
+- [x] class lists as constants and copied; code-style.md, "A class is never a constant"; inlined, `PageHeading`
+- [x] loose constants and twice-built URLs; conventions.md, "A constant has one home"
+- [x] literal paths and a retyped name; conventions.md, "A path is never a string literal"
+- [x] catalog schema in `utils/`; conventions.md, "beside its owner's file"; moved to `constants/`
+- [x] Home sections replaced the page gutters; padding moved inside
+- [x] `scale` animated; drawer and menus moved under reduced motion; shadows against DESIGN.md
+- [x] card focus lost in forced colours; `outline-hidden`
+- [x] language switch tested one way only; round trip
+- [x] impeccable launcher undocumented; tooling.md
+- [x] stale: CONTEXT.md, ADR 0004, knip.jsonc, code-style.md
+
+Framework skills review (2026-12-11), one fresh subagent against the Vercel and
+Next.js skills added to the repo (`docs/guides/tooling.md`, Framework skills):
+
+- [x] model-card.tsx; web-design-guidelines, above-fold images get priority; index pages fetch their first row at once
+- [x] model-list.tsx; next-bundle-optimizer, no catalog in the browser; menus take `{ accessory, name, slug }`
+- [x] site-header.tsx; vercel-react-view-transitions, isolate the persistent header; `view-transition-name: site-header`
+- [x] exploding-amp.tsx; web-design-guidelines, alt text; each part's `alt` describes the picture, not its caption
+- [x] site-footer.tsx; web-design-guidelines, safe areas; footer takes the gutters
+- [x] mobile-nav.tsx; web-design-guidelines, touch; `overscroll-contain` on the drawer
+- [x] navigation-menu.tsx (generated); this plan, "transform and opacity only"; no `transition-all`, no animated position or size
+- [x] translations, page-heading; writing-guidelines, curly apostrophes and balanced headings
+- [x] locale-document.tsx; vercel-react-best-practices, `server-serialization` (all messages go to the browser); kept: allonfire's `AOFLocaleDocument` does the same and project convention outranks the skill
+
+Not applicable: `next-cache-components-*` and `next-partial-prefetching-*` (flags
+off by design, every page static), `next-performance` (no slowness to chase),
+`next-dev-loop` (needs `agent-browser`, not installed),
+`vercel-composition-patterns` (no finding).
+
+## Implementation Log
+- Implemented: 2026-12-11T11:08:24Z
+- Workspace: fresh branch — feat/showcase-site
+- Committed: no — awaiting user review
+- Open for the user: Task 5 Steps 1, 3, 4 (AI Studio parts), Task 10 Step 8 (real phones)
+
+### Hero refinements, 2026-12-11 (Iso's requests, after the stamp)
+
+- No text on the explosion; it starts closed and ends apart; 25 loose
+  components, thrown unevenly, staggered, some in front of the amp.
+- The hero follows the theme; words are larger and animate in; beats are closer.
+- No scrollbar is drawn; a red line under the header follows the hero's scroll.
+- A V-shaped burst was tried and reverted at Iso's request.
+- Task 5 Steps 1, 3 and 4 (AI pictures) were done by the agent in Google AI
+  Studio; `docs/design/ai-prompts.md` records them.
+- Checks: `pnpm static` clean, unit 99, browser 10, e2e 510, Worker 2399.74 KiB.
+- Later the same day: the burst ends at about two thirds of the scroll; the amp
+  starts low right with other gear behind it; text in full ink, set in, over a
+  scrim; a red-to-ink sweep on titles; motion styles split into
+  `explode-motion.css` and `explode-words.css`.
+- Then: other gear tucked behind the closed amp; light and dark each one ground
+  site-wide; `max-w-5xl` for pages and header; desktop root text 112.5%; no
+  halo behind text, the picture fades instead on phones.
+- Checks after that: `pnpm static` clean, unit 99, browser 10, e2e 563 passed
+  and 1 flaky (`header.spec.ts` language link), Worker 2393.82 KiB.
+- Then: first words mid screen, closed amp and gear low right; shorter beat
+  copy under `lg`; the phone wash lifts as the amp opens.
+- Then, for tall phones: under `lg` the words stand at the top and the closed
+  amp and gear, larger, at the foot.
+- Then: all the gear on every screen, huddled and overlapping; more room for the
+  words from `lg` to `xl`; shadowed, medium-weight text; a red band that travels
+  with each title; beats that fall back and follow close; the scrim only after
+  the first scroll; the amp cut-out's bottom edge rebuilt.
+- Checks after that: `pnpm static` clean, unit 99, browser 10, e2e 639 passed
+  and 3 flaky (PWA offline twice, header language link), Worker 2395.27 KiB.

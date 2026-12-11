@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Reads a git-ignored env/.env.<environment> without ever printing a value:
-# values leave only through the clipboard (`copy`) or `gh`'s stdin
-# (`gh-secret`, `gh-var`). Ported from allonfire's env-production.sh.
+# Reads one git-ignored env file (env/.env.test or env/.env.production) without
+# ever printing a value: values leave only through the clipboard (`copy`) or
+# `gh`'s stdin (`gh-secret`, `gh-var`). Allonfire's env-production.sh, renamed
+# because it serves every environment, plus `gh-var`.
 #   keys      <file>                 the key names, one per line
 #   check     <file>                 each empty key; exits 1 when any is empty
 #   copy      <file> <key>           the value onto the macOS clipboard (macOS only)

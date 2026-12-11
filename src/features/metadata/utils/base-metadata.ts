@@ -57,10 +57,10 @@ export const baseMetadata = (locale: Locale, indexing: SiteIndexing) =>
       // rewrite React's DOM under it.
       google: "notranslate",
     },
-    robots:
-      indexing === METADATA.INDEXING.INDEXED
-        ? { follow: true, index: true }
-        : { follow: false, index: false },
+    robots: {
+      follow: indexing === METADATA.INDEXING.INDEXED,
+      index: indexing === METADATA.INDEXING.INDEXED,
+    },
     twitter: {
       card: "summary_large_image",
       ...imagesAt(METADATA.PATH.TWITTER_IMAGE, locale),

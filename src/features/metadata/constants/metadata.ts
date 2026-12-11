@@ -1,4 +1,6 @@
 import type { Locale } from "@/features/i18n/routing";
+// Relative: next.config.ts imports this file, and Node resolves no `@/` alias there.
+import { ROUTE } from "../../i18n/constants/route";
 
 /** The OS themes `prefers-color-scheme` reports. */
 const COLOR_SCHEME = { DARK: "dark", LIGHT: "light" } as const;
@@ -118,7 +120,7 @@ export const METADATA = {
     MANIFEST_ICON: "/manifest-icon",
     OPENGRAPH_IMAGE: "/opengraph-image",
     ROBOTS: "/robots.txt",
-    ROOT: "/",
+    ROOT: ROUTE.HOME.PATH,
     SITEMAP: "/sitemap.xml",
     TWITTER_IMAGE: "/twitter-image",
   },
@@ -131,7 +133,7 @@ export const METADATA = {
    * bars before the CSS loads.
    */
   THEME_COLOR: {
-    COLOR: { dark: "#0d0d0d", light: "#fafafa" },
+    COLOR: { dark: "#0d0d0d", light: "#f8f5f0" },
     /** The meta tag a browser colours its bars from. */
     NAME: "theme-color",
   },

@@ -53,3 +53,9 @@ gone.
   files (Tailwind classes, then Biome's fixes), then `pnpm check`.
 - **The deprecated-API rule.** oxlint runs one rule, `typescript/no-deprecated`:
   a deprecated API fails `pnpm static:lint`. Fix the use, never silence it.
+
+## Next to a running dev server
+
+Never delete `.next` while `pnpm dev` runs: `.next/dev` is the server's, and
+every page then answers 500 until it is restarted. A build that fails with
+`ENOENT` on a `._` sidecar needs only `rm -rf .next/server .next/standalone`.
