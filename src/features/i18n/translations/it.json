@@ -1,0 +1,41 @@
+{
+  "Common": {
+    "Error": {
+      "description": "Questa pagina si è fermata all'improvviso.",
+      "reference": "Riferimento {digest}",
+      "retry": "Riprova",
+      "title": "Qualcosa è andato storto"
+    },
+    "NotFound": {
+      "back": "Torna all'inizio",
+      "lost": "Sembra che tu abbia perso la strada.",
+      "title": "Pagina non trovata"
+    },
+    "Offline": {
+      "banner": {
+        "description": "In attesa della rete",
+        "title": "Nessuna connessione"
+      },
+      "description": "Questa pagina ha bisogno della rete. Controlla la connessione.",
+      "retry": "Riprova",
+      "title": "Nessuna connessione"
+    },
+    "Toast": {
+      "close": "Chiudi notifica",
+      "region": "Notifiche"
+    }
+  },
+  "Footer": {
+    "email": "Email",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "label": "Contatti",
+    "whatsapp": "WhatsApp"
+  },
+  "Home": {
+    "tagline": "Amplificatori valvolari e cabinet costruiti a mano."
+  },
+  "Metadata": {
+    "description": "Amplificatori valvolari e cabinet costruiti a mano alle porte di Bergamo."
+  }
+}

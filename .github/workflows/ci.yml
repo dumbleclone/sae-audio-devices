@@ -1,0 +1,87 @@
+name: CI
+on:
+  pull_request:
+    branches: [dev]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Placeholder values the env schema needs at build and test time. None of them
+# is a secret, and nothing is deployed from this workflow (deploy.yml does).
+env:
+  SITE_URL: http://localhost:8787
+  SITE_INDEXING: unindexed
+
+# One job per Stage (docs/guides/testing.md, Stages and the hook), each running
+# the Stage's own command, as a Mac and the pre-commit hook do. The jobs run in parallel; build alone waits
+# for static, so a red PR spends no build.
+jobs:
+  static:
+    name: static
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup
+        uses: ./.github/actions/setup
+      # actionlint runs in Docker, which GitHub's runners ship.
+      - name: Static checks
+        run: pnpm static
+
+  test:
+    name: test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Tests
+        run: pnpm test
+
+  # Browser tests, then end-to-end tests against the production build.
+  e2e:
+    name: e2e
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(pnpm -s exec playwright --version)" >> "$GITHUB_OUTPUT"
+      - name: Cache browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium and WebKit
+        run: pnpm exec playwright install chromium webkit --with-deps
+      - name: Browser and end-to-end tests
+        run: pnpm e2e
+      - name: Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report
+      - name: Where the report is
+        if: failure()
+        run: |
+          echo "Playwright's report, traces and screenshots are the **playwright-report** artifact of this run." >> "$GITHUB_STEP_SUMMARY"
+
+  # The Worker build, with its 3 MiB gzip check (ADR 0004), so every PR proves
+  # the Worker still fits the free plan before anything deploys.
+  build:
+    name: build
+    runs-on: ubuntu-24.04
+    needs: static
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Worker build
+        run: pnpm build:worker

@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Production Worker; `--env=test` deploys the test one (docs/guides/deployment.md).
+  "name": "sae-audio-devices",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-10",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // No R2, KV, D1 or images binding: pages and media are static assets
+  // (docs/adr/0001, docs/adr/0004). The service must match this Worker's own name.
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "sae-audio-devices" }
+  ],
+  "env": {
+    "test": {
+      "name": "sae-audio-devices-test",
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "sae-audio-devices-test"
+        }
+      ]
+    }
+  }
+}
