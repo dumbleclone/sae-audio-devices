@@ -72,6 +72,12 @@ export const HashSpy = () => {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    // A visitor who scrolled before this ran (a slow script, a restored
+    // position) fired no event it heard: read where the page already is. At
+    // the top nothing has been read, and the hash that brought them stays.
+    if (window.scrollY > 0) {
+      onScroll();
+    }
     return () => {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);

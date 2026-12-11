@@ -134,7 +134,14 @@ test.describe("on a desktop", () => {
     await expect(page).toHaveURL(
       address(ROUTE.AMPLIFIERS.MODEL.PATH, "en", model)
     );
-    await page.getByRole("link", { name: EN.Nav.otherLanguage }).click();
+    // The page is the English one before the way back is taken: a click made
+    // while the first change is still under way is lost.
+    const back = page.getByRole("link", { name: EN.Nav.otherLanguage });
+    await expect(back).toBeVisible();
+    await back.click();
+    await expect(page).toHaveURL(
+      address(ROUTE.AMPLIFIERS.MODEL.PATH, "it", model)
+    );
     await expect(
       page.getByRole("link", { name: IT.Nav.otherLanguage })
     ).toBeVisible();
@@ -211,6 +218,7 @@ for (const width of [E2E.VIEWPORT.TABLET.WIDTH, E2E.VIEWPORT.DESKTOP.WIDTH]) {
     const labels = page.locator(
       '[data-slot="navigation-menu"] span.line-clamp-2'
     );
+    await expect(labels.first()).toBeVisible();
     await labels.evaluateAll((all, text) => {
       for (const label of all) {
         label.textContent = text;
@@ -220,6 +228,7 @@ for (const width of [E2E.VIEWPORT.TABLET.WIDTH, E2E.VIEWPORT.DESKTOP.WIDTH]) {
       .getByRole("banner")
       .evaluate((header) => header.scrollWidth - header.clientWidth);
     expect(spill).toBe(0);
+    await expect(labels.first()).toBeVisible();
     const box = await labels.first().boundingBox();
     expect(box?.height).toBeLessThanOrEqual(44);
   });
