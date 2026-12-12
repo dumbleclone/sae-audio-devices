@@ -1,6 +1,9 @@
 import { globSync } from "node:fs";
 import { sep } from "node:path";
 import type { Page } from "@playwright/test";
+import { ROUTE } from "../../src/features/i18n/constants/route";
+import { MACOS } from "../../src/shared/constants/macos";
+import { address } from "./locale-path";
 
 /**
  * allonfire's safe-area guard (packages/config/tests/e2e), which
@@ -14,6 +17,20 @@ export type SafeAreaInsets = {
   left: number;
   right: number;
   top: number;
+};
+
+/** The folder every page sits in, absent from an address. */
+const LOCALE_SEGMENT = /^\/\[locale\]/;
+
+/** An address for each page whose path has a param; a new one fails until it has its own here. */
+export const ADDRESS: Readonly<Record<string, string>> = {
+  "/[...rest]": "/nowhere",
+  [ROUTE.AMPLIFIERS.MODEL.PATH]: address(ROUTE.AMPLIFIERS.MODEL.PATH, "it", {
+    model: "ultraphonix",
+  }),
+  [ROUTE.CABINETS.MODEL.PATH]: address(ROUTE.CABINETS.MODEL.PATH, "it", {
+    model: "cabinet-1x12",
+  }),
 };
 
 export const SAFE_AREA = {
@@ -38,21 +55,20 @@ const PAGE_FILE = /page\.tsx$/;
 
 /**
  * Every page an App Router serves, from its `app` folder: the address
- * pattern with its params kept (`/[locale]/users/[id]`) and the route
- * groups it sits in, apart.
+ * pattern with its params kept (`/users/[id]`), route groups and the language
+ * segment dropped.
  */
-export const appRoutes = (appDir: string) =>
-  globSync("**/page.tsx", { cwd: appDir, exclude: ["**/._*"] })
+export const appPages = (appDir: string) =>
+  globSync("**/page.tsx", {
+    cwd: appDir,
+    exclude: [`**/${MACOS.SIDECAR.PREFIX}*`],
+  })
     .map((file) => {
       const folders = file.replace(PAGE_FILE, "").split(sep).filter(Boolean);
-      return {
-        groups: folders
-          .filter((folder) => GROUP.test(folder))
-          .map((folder) => folder.slice(1, -1)),
-        path: `/${folders.filter((folder) => !GROUP.test(folder)).join("/")}`,
-      };
+      const path = `/${folders.filter((folder) => !GROUP.test(folder)).join("/")}`;
+      return path.replace(LOCALE_SEGMENT, "") || "/";
     })
-    .sort((a, b) => a.path.localeCompare(b.path));
+    .sort((a, b) => a.localeCompare(b));
 
 /**
  * What reaches past the safe area: every text run and control on screen,

@@ -6,7 +6,7 @@ export const siteIndexingSchema = z.enum(METADATA.INDEXING);
 
 export type SiteIndexing = z.infer<typeof siteIndexingSchema>;
 
-export const colorSchemeSchema = z.enum(METADATA.COLOR_SCHEME);
+const colorSchemeSchema = z.enum(METADATA.COLOR_SCHEME);
 export type ColorScheme = z.infer<typeof colorSchemeSchema>;
 
 const logoLayoutSchema = z.enum(METADATA.LOGO.LAYOUT);

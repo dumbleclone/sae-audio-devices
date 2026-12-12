@@ -9,7 +9,7 @@ import {
 import { getLocale, getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { env } from "@/environment/environment";
-import { getPathname } from "@/features/i18n/navigation";
+import { type AppHref, getPathname } from "@/features/i18n/navigation";
 import { type Locale, routing } from "@/features/i18n/routing";
 import EN from "@/features/i18n/translations/en.json" with { type: "json" };
 import IT from "@/features/i18n/translations/it.json" with { type: "json" };
@@ -56,13 +56,9 @@ const siteBaseMetadata = cache((locale: string) =>
  * replaces `openGraph` whole.
  * @internal
  */
-export const pageOpenGraph = (path: string, locale: string) => ({
+export const pageOpenGraph = (path: AppHref, locale: string) => ({
   ...siteBaseMetadata(locale).openGraph,
-  // Home's path is empty: the root.
-  url: getPathname({
-    href: path || METADATA.PATH.ROOT,
-    locale: languageOf(locale),
-  }),
+  url: getPathname({ href: path, locale: languageOf(locale) }),
 });
 
 /**
@@ -82,19 +78,33 @@ export const layoutMetadata = (locale: string): Metadata => ({
   title: { default: SITE.NAME, template: pageTitle("%s", SITE.NAME) },
 });
 
+/** A page's link preview, canonical and language alternates. */
+const addressMetadata = (path: AppHref, locale: Locale): Metadata => ({
+  alternates: alternatesFor(path, locale, env.SITE_URL),
+  openGraph: pageOpenGraph(path, locale),
+});
+
 /**
- * A page's metadata: its link preview, its canonical and alternates, and its
- * title as a translation's full key (`"Cabinet.title"`), read in the
- * request's language. No title, and the layout's stands alone, as on Home.
+ * A page's metadata: its address, and its title as a translation's full key
+ * (`"Cabinet.title"`), read in the request's language. No title, and the
+ * layout's stands alone, as on Home.
  */
 export const pageMetadata = async (
-  path: string,
+  path: AppHref,
   title?: MessageKeys<Messages, NestedKeyOf<Messages>>
 ): Promise<Metadata> => {
   const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
   return {
-    alternates: alternatesFor(path, locale, env.SITE_URL),
-    openGraph: pageOpenGraph(path, locale),
+    ...addressMetadata(path, locale),
     ...(title && { title: t(title) }),
   };
 };
+
+/** A Model's page: its name is its title, the same in every language. */
+export const modelMetadata = async (
+  path: AppHref,
+  name: string
+): Promise<Metadata> => ({
+  ...addressMetadata(path, await getLocale()),
+  title: name,
+});

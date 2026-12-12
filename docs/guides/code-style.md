@@ -14,7 +14,7 @@ shape: `conventions.md`. Adapted from allonfire's `code-style.md`.
 - **Running them:** `pnpm static:fix` writes fixes and `pnpm static:lint`
   checks. Both use the repo's pinned versions, never `pnpm dlx ultracite`.
 - **oxlint** (`.oxlintrc.json`): only `typescript/no-deprecated`, type-aware.
-  It ignores the generated shadcn code.
+  It ignores the generated shadcn code and the agent skills.
 - **actionlint** (`pnpm static:workflows`): the GitHub workflows, with
   ShellCheck on their `run` scripts, in Docker as allonfire runs it.
 - **TypeScript** (`tsconfig.json`): `strict` plus the options below, each
@@ -46,6 +46,9 @@ shape: `conventions.md`. Adapted from allonfire's `code-style.md`.
 
 ## React
 
+- **Accessible and keyboard-navigable, always.** A widget that opens, closes,
+  selects or floats is a shadcn component (`src/shared/components/ui/`), which
+  brings its ARIA and keys, not one written here.
 - Use semantic elements (`button`, `nav`, `footer`) before a `div` with a role. Headings go down one level at a time, and `alt` text says what the picture shows.
 - **A component that wraps another** takes the wrapped component's props (`ComponentProps<typeof X>` or the library's props type, minus what it sets itself), plus only the few it adds, and spreads the rest (`{...props}`).
 - Default to Server Components. Never write a single all-in-one `Providers` component.
@@ -54,6 +57,10 @@ shape: `conventions.md`. Adapted from allonfire's `code-style.md`.
 
 ## CSS
 
+- **Text from the catalog or translations cannot break a layout.** A card's
+  title is two lines at most (`ClampedText`) and holds that height where
+  something sits under it; its paragraph is clamped at four or five lines
+  (`line-clamp-*`).
 - **A class is never a constant.** Tailwind classes are written inline in
   `cn(...)`, or in a `cva` when they have states or a second reader. Never
   `const BADGE = "sm:h-7 ..."`, and never a class list copied from one
@@ -62,3 +69,9 @@ shape: `conventions.md`. Adapted from allonfire's `code-style.md`.
   rewrites them, and `pnpm static:tailwind` checks them.
 - **iOS Safari:** set `WebkitBackdropFilter` beside `backdropFilter`, mix
   colours `in srgb` rather than `oklch`, and do not trust viewport units.
+- **Scroll animations** sit inside `@supports (animation-timeline: view())` and
+  `prefers-reduced-motion: no-preference`, over base styles that are the
+  complete still page. Write the animation in longhands
+  (`animation-duration: auto`, `-fill-mode`, `-timing-function`, then
+  `animation-timeline`): the minifier turns a nameless `animation: linear both`
+  into `animation: none`.

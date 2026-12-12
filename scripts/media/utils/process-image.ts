@@ -43,7 +43,10 @@ export const processImage = async (
   await mkdir(join(outputDir, source.group), { recursive: true });
   const files = await Promise.all(
     widths.map(async (width) => {
-      const file = join(source.group, `${key}-${width}.avif`);
+      const file = join(
+        source.group,
+        `${key}-${width}.${MEDIA.AVIF.EXTENSION}`
+      );
       await sharp(bytes, SHARP_OPTIONS)
         .rotate()
         .resize({ width, withoutEnlargement: true })

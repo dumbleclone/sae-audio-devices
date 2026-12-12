@@ -16,7 +16,7 @@ const mediaImageLoader = ({ src, width }: ImageLoaderProps) => {
   const snapped =
     MEDIA.SIZE.WIDTHS_PX.find((each) => each >= width) ??
     Math.max(...MEDIA.SIZE.WIDTHS_PX);
-  return `${MEDIA.PUBLIC.URL}/${path}-${Math.min(snapped, widest)}.avif`;
+  return `${MEDIA.PUBLIC.URL}/${path}-${Math.min(snapped, widest)}.${MEDIA.AVIF.EXTENSION}`;
 };
 
 export default mediaImageLoader;

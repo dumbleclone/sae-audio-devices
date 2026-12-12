@@ -17,8 +17,20 @@ every file under `src/` and `scripts/`. Adapted from allonfire's
   - `MEDIA`: widths, extensions, content types, cache header, where the files live
     (`src/features/media/constants/media.ts`);
   - `HTTP`: header names and values, statuses (`src/shared/constants/http.ts`);
+  - `ROUTE`: every page's address, internal and Italian
+    (`src/features/i18n/constants/route.ts`);
+  - `ANCHOR`: the Home sections with a `#` address
+    (`src/shared/constants/anchor.ts`);
+  - `NAV_ICON`: each menu entry's icon
+    (`src/features/navigation/constants/nav-icon.ts`);
+  - `CATALOG`: the lab's services and every Model's facts
+    (`src/features/catalog/constants/catalog.ts`);
+  - `HERO`: the exploding amplifier's photo and layers
+    (`src/features/hero/constants/hero.ts`);
   - `METADATA`: indexing, Open Graph locales, metadata paths, theme colours
     (`src/features/metadata/constants/metadata.ts`);
+  - `LIGHTBOX`: what the full-screen preview is told
+    (`src/shared/constants/lightbox.ts`);
   - `UNIT`: time and size units (`src/shared/constants/units.ts`);
   - `ENV`: the values `NODE_ENV` takes (`src/shared/constants/env.ts`);
   - `NEXT`: where Next writes its build (`src/shared/constants/next.ts`);

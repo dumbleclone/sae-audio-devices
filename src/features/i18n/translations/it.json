@@ -1,13 +1,13 @@
 {
   "Common": {
     "Error": {
-      "description": "Questa pagina si è fermata all'improvviso.",
+      "description": "Questa pagina si è fermata all’improvviso.",
       "reference": "Riferimento {digest}",
       "retry": "Riprova",
       "title": "Qualcosa è andato storto"
     },
     "NotFound": {
-      "back": "Torna all'inizio",
+      "back": "Torna all’inizio",
       "lost": "Sembra che tu abbia perso la strada.",
       "title": "Pagina non trovata"
     },
@@ -25,17 +25,199 @@
       "region": "Notifiche"
     }
   },
+  "Contact": {
+    "intro": "Per informazioni, preventivi e riparazioni scrivi o chiama Sergio.",
+    "phoneNote": "Lo stesso numero risponde su WhatsApp.",
+    "title": "Contatti"
+  },
   "Footer": {
     "email": "Email",
     "facebook": "Facebook",
     "instagram": "Instagram",
     "label": "Contatti",
+    "top": "Torna su",
     "whatsapp": "WhatsApp"
   },
   "Home": {
-    "tagline": "Amplificatori valvolari e cabinet costruiti a mano."
+    "amplifiers": {
+      "body": "Costruiti a mano alle porte di Bergamo, uno alla volta.",
+      "lead": "Interamente valvolari."
+    },
+    "cabinets": {
+      "body": "Struttura e baffle assemblati a mano su specifiche Dumble.",
+      "lead": "Multistrato di betulla."
+    },
+    "card": {
+      "details": "Dettagli {name}",
+      "discover": "Scopri"
+    },
+    "hero": {
+      "intro": {
+        "eyebrow": "Bergamo, dal 2008",
+        "body": "Una piccola realtà alle porte di Bergamo che opera nel settore dell’amplificazione audio professionale per strumenti musicali. Laboratorio fondato da Sergio Assolari nel 2008.",
+        "short": "Amplificazione per strumenti musicali, alle porte di Bergamo. Il laboratorio di Sergio Assolari."
+      },
+      "valves": {
+        "title": "Interamente valvolari",
+        "body": "Amplificatori ed elettroniche ispirati alle sonorità dei mitici Dumble Amplifiers. Valvole selezionate personalmente, trasformatori custom Heyboer, Michigan, USA.",
+        "short": "Ispirati ai mitici Dumble. Valvole selezionate, trasformatori Heyboer."
+      },
+      "wiring": {
+        "title": "Cablaggio point-to-point",
+        "body": "Fili PTFE argentati, board in bachelite con occhielli (no turret board), condensatori e resistori scelti in base all’utilizzo, chassis in alluminio tagliato laser, anodizzato e serigrafato.",
+        "short": "Fili PTFE argentati, board in bachelite, chassis in alluminio."
+      },
+      "stage": {
+        "title": "Per live e studio",
+        "body": "Estremamente dinamici e con armoniche avvolgenti, per il chitarrista professionista e amatoriale. Cabinet curati, anche belli da vedere.",
+        "short": "Dinamici, armoniche avvolgenti, cabinet curati."
+      }
+    },
+    "labLink": "Tutti i servizi del Lab",
+    "parts": {
+      "head": {
+        "alt": "Testata Ultraphonix vista di fronte"
+      }
+    }
+  },
+  "Kind": {
+    "accessory": "Accessorio",
+    "amplifier": "Amplificatore",
+    "cabinet": "Cabinet"
+  },
+  "Lab": {
+    "photo": "{name}, foto {number}",
+    "services": {
+      "bias": "Matching di valvole e transistor, taratura del bias.",
+      "build": "Amplificatori valvolari fatti a mano, con particolare specializzazione nei modelli Dumble Overdrive Special, e modelli custom su specifiche del cliente.",
+      "cabinets": "Realizzazione di speaker cabinet.",
+      "pedals": "Pedali per chitarra Overdrive-Boost Custom, fatti a mano.",
+      "pickups": "Sostituzione pickup, cablaggi e modifiche.",
+      "powerScaler": "Installazione del riduttore di potenza SAE-Audio Power Scaler su amplificatori valvolari.",
+      "recone": "Servizio tecnico di riconatura altoparlanti.",
+      "repair": "Riparazioni, modifiche, revisioni e restauri di amplificatori per chitarra e basso."
+    },
+    "title": "Servizi del Lab",
+    "titles": {
+      "bias": "Valvole e bias",
+      "build": "Amplificatori su misura",
+      "cabinets": "Speaker cabinet",
+      "pedals": "Pedali custom",
+      "pickups": "Pickup e cablaggi",
+      "powerScaler": "Power Scaler",
+      "recone": "Riconatura",
+      "repair": "Riparazioni e restauri"
+    }
   },
   "Metadata": {
     "description": "Amplificatori valvolari e cabinet costruiti a mano alle porte di Bergamo."
+  },
+  "Model": {
+    "features": "Caratteristiche",
+    "gallery": "Foto",
+    "preview": {
+      "close": "Chiudi",
+      "next": "Successiva",
+      "previous": "Precedente",
+      "title": "Foto a tutto schermo"
+    },
+    "specs": "Specifiche",
+    "view": {
+      "controls": "{name}, dettaglio dei controlli",
+      "corner": "{name}, angolare in metallo",
+      "front": "{name}, vista frontale",
+      "jack": "{name}, presa jack sul retro",
+      "rear": "{name}, vista posteriore",
+      "stack": "{name} sopra un cabinet",
+      "valves": "{name}, valvole e trasformatori",
+      "wiring": "{name}, cablaggio interno"
+    }
+  },
+  "Models": {
+    "blue-deluxe": {
+      "features": {
+        "circuit": "Circuito Fender 5E3 modificato."
+      },
+      "summary": "Una Fender 5E3 modificata, da 15 W."
+    },
+    "cabinet-1x12": {
+      "features": {
+        "back": "Chiuso o semi open-back, con ovale sul retro.",
+        "custom": "Cabinet custom su richiesta."
+      },
+      "summary": "Un cono, struttura e baffle assemblati a mano su specifiche Dumble."
+    },
+    "cabinet-2x12": {
+      "features": {
+        "back": "Chiuso o semi open-back, con ovale sul retro.",
+        "custom": "Cabinet custom su richiesta."
+      },
+      "summary": "Due coni, struttura e baffle assemblati a mano su specifiche Dumble."
+    },
+    "dumblelator": {
+      "features": {
+        "modelOne": "Modello I: comandi send, return e bright.",
+        "modelTwo": "Modello II: comandi send, return, recover e bright.",
+        "stereo": "Uscita stereo opzionale."
+      },
+      "summary": "Gestisce il loop effetti: collega la catena di pedali a send e return dell’amplificatore senza perdita di qualità del segnale."
+    },
+    "overdrive-special": {
+      "features": {
+        "format": "Testata o combo."
+      },
+      "summary": "Ispirato ai Dumble Overdrive Special, in versione HRM, non-HRM o Bluesmaster."
+    },
+    "rocker": {
+      "features": {
+        "circuit": "Circuiti Trainwreck."
+      },
+      "summary": "Circuiti Trainwreck, a 30 W o 18 W."
+    },
+    "steel-string-singer": {
+      "features": {
+        "fet": "Volume FET opzionale.",
+        "filters": "Filtri HI e LO.",
+        "reverb": "Riverbero."
+      },
+      "summary": "Tutto valvolare, fino a 130 W, con riverbero."
+    },
+    "ultraphonix": {
+      "features": {
+        "bridged": "Canali in bridge.",
+        "circuit": "Circuito Fender Bandmaster modificato.",
+        "reverb": "Riverbero."
+      },
+      "summary": "Una Fender Bandmaster modificata, da 45 W, con riverbero."
+    }
+  },
+  "Nav": {
+    "allAmplifiers": "Tutti gli amplificatori",
+    "allCabinets": "Tutti i cabinet",
+    "amplifiers": "Amplificatori",
+    "cabinets": "Cabinet",
+    "close": "Chiudi",
+    "contact": "Contatti",
+    "home": "Home",
+    "lab": "Laboratorio",
+    "menu": "Menu",
+    "otherLanguage": "English",
+    "primary": "Principale",
+    "skip": "Vai al contenuto",
+    "theme": {
+      "dark": "Tema scuro",
+      "label": "Tema",
+      "light": "Tema chiaro"
+    }
+  },
+  "Specs": {
+    "chassis": "Formato",
+    "mains": "Alimentazione",
+    "mainsOption": "Alimentazione opzionale",
+    "output": "Impedenza d’uscita",
+    "power": "Potenza",
+    "speakers": "Altoparlanti (principalmente)",
+    "versions": "Versioni",
+    "wood": "Multistrato di betulla"
   }
 }

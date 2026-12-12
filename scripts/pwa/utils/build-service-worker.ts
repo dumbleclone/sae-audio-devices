@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { type GenerateSWOptions, generateSW } from "workbox-build";
 import { PWA } from "@/features/pwa/constants/pwa";
 import { offlineFallback } from "@/features/pwa/utils/offline-fallback";
+import { MACOS } from "@/shared/constants/macos";
 import { NEXT } from "@/shared/constants/next";
 
 /** What a build needs: the repo's folder, Next's build id, its languages (the default first). */
@@ -35,7 +36,7 @@ const serviceWorkerOptions = ({
   // server at build; no page loads one), and the font subsets for scripts
   // neither language is written in.
   globIgnores: [
-    "**/._*",
+    `**/${MACOS.SIDECAR.PREFIX}*`,
     "**/*.ttf",
     "**/*.woff",
     "**/*-cyrillic-*",

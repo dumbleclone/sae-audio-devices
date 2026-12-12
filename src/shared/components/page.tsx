@@ -9,7 +9,7 @@ import { cn } from "@/shared/utils/cn";
  * whole `p-*`, which drops them all.
  */
 const page = cva(
-  "relative isolate flex flex-col bg-background pt-(--gutter-top) pr-(--gutter-right) pb-(--gutter-bottom) pl-(--gutter-left) text-foreground",
+  "relative isolate mx-auto flex w-full max-w-(--page-width) flex-col bg-background pt-(--gutter-top) pr-(--gutter-right) pb-(--gutter-bottom) pl-(--gutter-left) text-foreground",
   {
     defaultVariants: { as: "main", layout: "stack" },
     variants: {
