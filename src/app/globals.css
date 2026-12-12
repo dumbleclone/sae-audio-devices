@@ -9,6 +9,11 @@
 @import "@fontsource/poppins/600.css";
 @import "../shared/styles/theme.css";
 @import "../shared/styles/base.css";
+@import "../shared/styles/motion.css";
+@import "../features/hero/styles/explode.css";
+@import "../features/hero/styles/explode-motion.css";
+@import "../features/hero/styles/explode-keyframes.css";
+@import "../features/hero/styles/explode-words.css";
 
 @custom-variant dark (&:is(.dark *));
 @source "../";

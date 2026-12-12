@@ -14,8 +14,8 @@ are done.*
 
 ## Goals
 
-- Home: dark scroll hero with the Sergio's text beside the exploding amp, then
-  Lab services, Model cards and contacts.
+- Home: scroll hero with Sergio's text beside, and partly over, the exploding
+  amp, then Lab services, Model cards and contacts.
 - Pages: Lab services, Amplifiers (index and one page per Model), Cabinets
   (index and one page per Model), Contacts.
 - Header with a drop-down per Model kind on desktop and a drawer on phones,
@@ -28,7 +28,8 @@ are done.*
 ## Non-goals
 
 - Audio-video page and any audio player (a later plan; not in the menu).
-- Domain, DNS, Email Routing, a contact form.
+- Domain, DNS, Email Routing, a contact form (a later plan; how the form
+  sends is decided in `docs/adr/0005`).
 - Shop features of any kind.
 
 ## Anti-goals
@@ -79,17 +80,29 @@ releases into the rest of the site. The dark, warm workshop look carries it
 
 ### Look and journey
 
-- The hero is dark in both themes; every other section follows the theme
-  (builder's call). Palette and fonts stay as `theme.css` has them.
+- The hero follows the theme like every section (user's choice): night
+  `#0d0d0d` with a red glow, day a warm paper (`#f8f5f0`) with shadows under
+  the amp and parts. That ground is every page's, so nothing changes shade
+  where the hero ends. Palette and fonts stay as `theme.css` has them.
+- One content width, `max-w-5xl`, for every page and the header's contents
+  (allonfire's form page, one step wider at the user's request). On a desktop
+  the root text is 112.5%. No scrollbar is drawn
+  anywhere; a red line under the header shows how far the hero is read.
 - Feeling curve, one line per section:
-  1. Recognition: the assembled head, lit, in the dark.
+  1. Recognition: the assembled head, lit.
   2. Curiosity: it starts to open as the text turns to how it is built.
-  3. Trust (the peak): every part apart and named, the longest scroll.
-  4. Resolve: it closes.
+  3. Trust (the peak): fully apart, the longest scroll.
+  4. Resolve: the page releases, the amp left open.
   5. Range: Model cards arriving.
   6. Intimacy: one calm block with Sergio's number and mail, then the footer.
-- Depth: the glow behind, the amp layers and the labels move at different
-  rates (scroll-craft `hero-depth.md`).
+- Depth: the glow, the layers and the loose parts move at different rates;
+  some parts pass in front of the amp, larger and shadowed, others behind
+  (scroll-craft `hero-depth.md`).
+- Words are large, with a shadow of the ground behind each letter; text rises
+  on load and with the scroll and falls back as it leaves. A soft band of red
+  crosses each title for as long as it is on screen. On a narrow screen they
+  read two pixels over the type scale. The blocks follow close on each other;
+  the first screen holds only the opening one.
 - Rules borrowed from scroll-craft: no "scroll" cue or arrow, no section
   counters, at most one eyebrow per three sections, no em dash in visible copy,
   animate `transform` and `opacity` only, the last screen resolves instead of
@@ -103,10 +116,26 @@ releases into the rest of the site. The dark, warm workshop look carries it
 - Hero Model: Ultraphonix. Its front, wiring side and tube side are shot
   straight on with the same light (chosen by the user from the photos).
 - One picture split into its parts, after the video the user sent
-  (<https://www.youtube.com/watch?v=7DuqiSJj5kA>): closed, the parts rebuild the
-  real front photo; apart, each has a leader line, a name and one fact, and the
-  Model's name in huge type sits behind. From the top: cabinet, valves and
-  transformers, wiring, control panel, grille.
+  (<https://www.youtube.com/watch?v=7DuqiSJj5kA>): it starts as the real front
+  photo and ends fully apart at the end of the hero scroll. From the top:
+  cabinet, valves and transformers, wiring, control panel, grille. Around them
+  25 loose components are thrown unevenly: own angle, size and launch moment.
+- The explosion is a picture only, with no names, leader lines or huge type on
+  it (user's choice). The words are the main thing and may lie over it.
+- Closed, the amp sits low and to the right, with other SAE gear huddled behind
+  it on every screen: each piece overlaps a neighbour a little, nothing floats,
+  and all of it leaves as the amp opens. The amp moves to its open place as it
+  parts, is fully apart by about two thirds of the scroll, holds there, and
+  fades back, much further on paper than at night, so the words stay readable.
+  No halo or band is drawn round the words, and the desktop scrim arrives only
+  with the scroll, so it never washes out the closed amp.
+- On a desktop the first words stand mid screen, the closed amp and gear in
+  the low right. From `xl` nothing sits under a line; on a narrower desktop and
+  a tablet the words take more room and a letter may cross the gear. Under `lg`
+  the words stand at the top and the gear, as big as the screen takes, near the
+  foot; a taller screen brings both in from its edges. On a phone nothing sits
+  under a line, and every beat has shorter copy (`Home.hero.*.short`), cut from
+  Sergio's own, to leave the picture room; a tablet has the full copy.
 - Every part is the whole canvas with a transparent ground, so they stack with
   no positioning.
 - Panel and grille are the photo's own pixels. Cabinet, valves and wiring
@@ -116,7 +145,7 @@ releases into the rest of the site. The dark, warm workshop look carries it
   real photo.
 - Progressive enhancement: without scroll timelines
   (Chrome 115, Safari 26, Firefox 159 have them) or with reduced motion, the
-  parts are a still, labelled diagram and nothing is pinned.
+  amp stands still and apart, and nothing is pinned.
 
 ### Photos
 
@@ -125,7 +154,7 @@ releases into the rest of the site. The dark, warm workshop look carries it
   part of the amp is dropped and the original is shown.
 - Only front and angled product shots are cut; interiors and details stay as
   they are.
-- Photos are curated per Model. Those branded "Clever-Amp" stay off the site
+- Photos are curated per Model. Those branded "Clover-Amp" stay off the site
   until Sergio says what that name is.
 - AI Studio prompts live in a doc in the repo. Whether AI Studio's image models
   are free is checked first; the Gemini app and Google Flow are the fallbacks.

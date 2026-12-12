@@ -30,7 +30,7 @@ Done by Iso, by hand. An agent never runs these.
 
 1. `pnpm exec wrangler login`.
 2. Create an API token with *Workers Scripts: Edit*.
-3. Fill `env/.env.test` and `env/.env.prod` from `env/.env.example`
+3. Fill `env/.env.test` and `env/.env.production` from `env/.env.example`
    (see Secrets).
 4. Create the GitHub environments `test` and `prod`, then push each file into
    its environment: the `CLOUDFLARE_*` keys as secrets, the `SITE_*` keys as
@@ -41,11 +41,12 @@ Done by Iso, by hand. An agent never runs these.
 ## Secrets
 
 Every value GitHub holds has a local, git-ignored copy in
-`env/.env.<environment>`, in the shape of the tracked `env/.env.example`. The
+`env/.env.production` (`prod`) or `env/.env.test` (`test`), named as in
+allonfire, in the shape of the tracked `env/.env.example`. The
 files sit in `env/`, not the root, because Next loads a root `.env.test` or
-`.env.production` on its own. Read them only through `pnpm env:secrets`
-(`scripts/env/env-file.sh`, allonfire's `env:prod`), which never prints a
-value:
+`.env.production` on its own. Read them only through `pnpm env:file`
+(`scripts/env/env-file.sh`: allonfire's `env:prod`, renamed because it reads
+both files), which never prints a value:
 
 - `keys <file>` lists the names; `check <file>` names each empty key (exit 1);
 - `copy <file> <key>` puts a value on the clipboard;
@@ -60,6 +61,16 @@ that names it, then push it again with `gh-secret`.
 Originals stay out of git (`assets-sergio/`, gitignored). After adding or
 changing photos or audio:
 
+Every image `media:images` reads is published and stays in git history. A
+photo that must not be public goes one folder deeper, in
+`assets-sergio/<group>/unpublished/`, which no script publishes.
+
+0. `pnpm media:cutout`, for a new front photo or hero layer: it removes the
+   background with rembg (through `uvx`, nothing leaves the Mac) and writes the
+   PNG beside the original, leaving one that exists alone. Look at every cut on
+   a dark ground before publishing it.
+   Two were also masked by hand, which a new cut loses
+   (`docs/design/ai-prompts.md`): back up the cuts, not only the photos.
 1. `pnpm media:images`: AVIF at the fixed widths in `public/media/`, a blur
    placeholder, and the manifest rewritten. The old AVIF are deleted once every
    new one is written, so a removed photo leaves no file behind and a failed run
@@ -85,7 +96,8 @@ one. A Worker version holds at most 20,000 static files of 25 MiB each.
 
 The domain `sae-audio.it` and Email Routing that
 forwards `info@sae-audio.it` to Sergio's mailbox are a later plan (spec,
-Non-goals). Until then the site runs on `*.workers.dev`. When the domain
+Non-goals). The contact form decided in `docs/adr/0005` waits for the same
+domain. Until then the site runs on `*.workers.dev`. When the domain
 arrives, only the `SITE_URL` variable changes; no code does.
 
 ## If the proxy breaks on Workers

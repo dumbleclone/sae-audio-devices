@@ -1,6 +1,8 @@
 // @module-tag unit
+import { ROUTE } from "@/features/i18n/constants/route";
 import EN from "@/features/i18n/translations/en.json" with { type: "json" };
 import IT from "@/features/i18n/translations/it.json" with { type: "json" };
+import { METADATA } from "@/features/metadata/constants/metadata";
 import { SITE } from "@/shared/constants/site";
 import { layoutMetadata, metadataText, pageOpenGraph } from "../app-metadata";
 import { pageTitle } from "../page-title";
@@ -35,8 +37,9 @@ describe("app metadata", () => {
   });
 
   it("puts og:url on the path next-intl serves in each language", () => {
-    expect(pageOpenGraph("/cabinet", "it").url).toBe("/cabinet");
-    expect(pageOpenGraph("/cabinet", "en").url).toBe("/en/cabinet");
-    expect(pageOpenGraph("", "it").url).toBe("/");
+    const { IT: italian, PATH } = ROUTE.LAB;
+    expect(pageOpenGraph(PATH, "it").url).toBe(italian);
+    expect(pageOpenGraph(PATH, "en").url).toBe(`/en${PATH}`);
+    expect(pageOpenGraph(ROUTE.HOME.PATH, "it").url).toBe(METADATA.PATH.ROOT);
   });
 });

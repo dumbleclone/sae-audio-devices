@@ -1,16 +1,16 @@
 import type { Metadata, MetadataRoute } from "next";
-import { getPathname } from "@/features/i18n/navigation";
+import { type AppHref, getPathname } from "@/features/i18n/navigation";
 import { type Locale, routing } from "@/features/i18n/routing";
 import { METADATA } from "@/features/metadata/constants/metadata";
 import type { SiteIndexing } from "@/features/metadata/constants/metadata-schema";
 import { objectFromEntries } from "@/shared/utils/object";
 
 /** A path's absolute URL in `locale`, as the as-needed prefix serves it. */
-const localizedUrl = (path: string, locale: Locale, siteUrl: string) =>
+const localizedUrl = (path: AppHref, locale: Locale, siteUrl: string) =>
   new URL(getPathname({ href: path, locale }), siteUrl).href;
 
 /** Every language's absolute URL of `path`. */
-const languagesFor = (path: string, siteUrl: string) =>
+const languagesFor = (path: AppHref, siteUrl: string) =>
   objectFromEntries(
     routing.locales.map(
       (locale) => [locale, localizedUrl(path, locale, siteUrl)] as const
@@ -37,7 +37,7 @@ export const robotsFor = (
  * `x-default` on Italian.
  */
 export const alternatesFor = (
-  path: string,
+  path: AppHref,
   locale: Locale,
   siteUrl: string
 ): Metadata["alternates"] => ({
@@ -54,7 +54,7 @@ export const alternatesFor = (
 
 /** One entry per path, in Italian, with every language as an alternate. */
 export const sitemapEntries = (
-  paths: readonly string[],
+  paths: readonly AppHref[],
   siteUrl: string
 ): MetadataRoute.Sitemap =>
   paths.map((path) => ({

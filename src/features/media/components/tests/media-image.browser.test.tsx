@@ -11,7 +11,7 @@ vi.mock(
 describe("MediaImage", () => {
   it("renders the manifest's size and only the widths that exist", async () => {
     const screen = await render(
-      <MediaImage alt="Front" group="a" imageKey="x-abcdef12" sizes="100vw" />
+      <MediaImage alt="Front" group="a" sizes="100vw" stem="x" />
     );
     const img = screen.getByRole("img", { name: "Front" });
     await expect.element(img).toHaveAttribute("width", "1200");
@@ -23,22 +23,25 @@ describe("MediaImage", () => {
 
   it("fetches the page's lcp image first and never lazily", async () => {
     const screen = await render(
-      <MediaImage
-        alt="Hero"
-        group="a"
-        imageKey="x-abcdef12"
-        lcp
-        sizes="100vw"
-      />
+      <MediaImage alt="Hero" group="a" lcp sizes="100vw" stem="x" />
     );
     const img = screen.getByRole("img", { name: "Hero" });
     await expect.element(img).toHaveAttribute("fetchpriority", "high");
     await expect.element(img).not.toHaveAttribute("loading", "lazy");
   });
 
-  it("fails loudly on a key the manifest lacks", async () => {
+  it("shows no blur behind a cut-out, which would fill its clear ground", async () => {
+    const screen = await render(
+      <MediaImage alt="Cut" cutout group="a" sizes="100vw" stem="x" />
+    );
+    const img = screen.getByRole("img", { name: "Cut" });
+    await expect.element(img).toBeInTheDocument();
+    expect((img.element() as HTMLImageElement).style.backgroundImage).toBe("");
+  });
+
+  it("fails loudly on a photo the manifest lacks", async () => {
     await expect(
-      render(<MediaImage alt="x" group="a" imageKey="missing" sizes="100vw" />)
+      render(<MediaImage alt="x" group="a" sizes="100vw" stem="missing" />)
     ).rejects.toThrow();
   });
 });

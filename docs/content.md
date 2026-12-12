@@ -20,8 +20,11 @@ and the English copy is written from it.
   - mail: `info@sae-audio.it`, forwarded to Sergio's own mailbox once the
     domain exists (`docs/brief.md`);
   - socials: Facebook, Instagram, YouTube (no YouTube link yet).
-- **Contact form:** the document lists one (name, email, subject). The
-  site's decision so far is links only, no forms (`docs/adr/0004`).
+- **Contact form:** the document lists one (name, email, subject). Links only
+  for now; the form comes later (`docs/adr/0005`).
+- **Contact section, when it is rebuilt:** carry the line «Con passione e
+  impegno… amplificatori BOUTIQUE di altissima qualità», cut from the Home text
+  below (Iso, 2026-12-11).
 
 ## Menu
 
@@ -51,7 +54,7 @@ amplifier Models), Cabinets (drop-down: 1x12", 2x12"), Audio-video, Contacts.
 > amplificatori un prodotto professionale per il chitarrista professionista e
 > amatoriale, per l'utilizzo LIVE ed in STUDIO.
 
-## Lab services (Servizio del Lab)
+## Lab services (Servizi del Lab)
 
 - Hand-made valve amplifiers, specialised in DUMBLE OVERDRIVE SPECIAL models,
   and custom models to the customer's specification.
@@ -103,9 +106,18 @@ stored with the site (`pnpm media:audio`) with no player yet.
 - The YouTube channel's link: the footer adds it once Sergio sends it.
 - The contact form the document asks for: links only for now (decided
   2026-12-10); a form needs a mail-sending service and is planned later.
+- Audio-video: the page waits for the files and a YouTube link.
+- Ask Sergio about "Clover-Amp", printed on the Dumblelator the site shows
+  (`dumblelator-04`).
+- A photo of one Overdrive Special's head taken apart would allow a second
+  exploding amplifier.
+- The hero's empty cabinet and its AI-drawn internals are not made yet
+  (`docs/design/ai-prompts.md`).
 
 ## Decided
 
 - The phone number is also Sergio's WhatsApp (2026-12-10).
 - The Model is called Rocker (2026-12-10).
 - Sergio's photo folders are renamed to their Group, `<group>/<group>-NN`, in date order; loose photos sit in `misc/`. `assets-sergio/rename-map.json` keeps the old names (2026-12-10).
+
+- The Lab cards' short titles (`Lab.titles`) are not Sergio's words: he is to approve them.

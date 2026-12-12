@@ -3,7 +3,6 @@
 import { useTheme } from "next-themes";
 import { useEffect } from "react";
 import { METADATA } from "@/features/metadata/constants/metadata";
-import { colorSchemeSchema } from "@/features/metadata/constants/metadata-schema";
 import { colorSchemeMedia } from "@/features/metadata/utils/color-scheme-media";
 
 /**
@@ -19,7 +18,10 @@ export const ThemeColor = () => {
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
-    const shown = colorSchemeSchema.safeParse(resolvedTheme).data;
+    // Not the schema: zod would ship to every page for one comparison.
+    const shown = Object.values(METADATA.COLOR_SCHEME).find(
+      (scheme) => scheme === resolvedTheme
+    );
     if (!shown) {
       return;
     }

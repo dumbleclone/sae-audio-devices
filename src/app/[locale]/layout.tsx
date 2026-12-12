@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { routing } from "@/features/i18n/routing";
 import { layoutMetadata } from "@/features/metadata/utils/app-metadata";
 import { baseViewport } from "@/features/metadata/utils/base-metadata";
+import { SiteHeader } from "@/features/navigation/components/site-header";
+import { HashSpy } from "@/shared/components/hash-spy";
 import { LocaleDocument } from "@/shared/components/locale-document";
 import { SiteFooter } from "@/shared/components/site-footer";
 import "../globals.css";
@@ -20,9 +22,19 @@ export const generateMetadata = async (): Promise<Metadata> =>
 // an unknown one.
 const LocaleLayout = async ({ children }: { children: ReactNode }) => (
   <LocaleDocument locale={await locale()}>
-    {/* The footer under every page, at the screen's bottom on a short one. */}
+    {/* Header over every page, footer under it, at the bottom on a short one.
+        The header takes the top notch, so a page under it pads the plain
+        gutter and fills only what is left. */}
     <div className="flex min-h-dvh flex-col">
-      {children}
+      <SiteHeader />
+      <HashSpy />
+      <div
+        className="flex flex-1 flex-col outline-none [--gutter-top:var(--page-gutter)] *:min-h-0 *:flex-1"
+        id="content"
+        tabIndex={-1}
+      >
+        {children}
+      </div>
       <SiteFooter />
     </div>
   </LocaleDocument>

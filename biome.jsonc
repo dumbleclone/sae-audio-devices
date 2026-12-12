@@ -16,9 +16,18 @@
   "files": {
     // Written only by the shadcn CLI: formatting it would turn every CLI
     // update into a diff against our own edits. graphify-out is generated.
-    // .agents/skills links to .claude/skills, whose skills are installed per
-    // machine, so a fresh clone holds a dangling link.
-    "includes": ["!src/shared/components/ui", "!graphify-out", "!.agents"]
+    // Skills are third-party tools: graphify installed per machine, impeccable
+    // as its CLI wrote it. .agents/skills links to .claude/skills.
+    "includes": [
+      "!src/shared/components/ui",
+      "!graphify-out",
+      "!.agents",
+      "!.claude/skills",
+      // A throwaway screenshot script and its template, not app code.
+      "!docs/design/states",
+      // Written whole by `pnpm media:images`.
+      "!src/features/media/constants/media-manifest.json"
+    ]
   },
   "linter": {
     "rules": {
@@ -92,7 +101,11 @@
     {
       // A type test may need an interface to check how interfaces behave, and
       // a module augmentation (next-intl's AppConfig) merges only into one.
-      "includes": ["**/*.test-d.ts", "src/features/i18n/app-config.d.ts"],
+      "includes": [
+        "**/*.test-d.ts",
+        "src/features/i18n/app-config.d.ts",
+        "src/features/hero/css-properties.d.ts"
+      ],
       "linter": {
         "rules": { "style": { "useConsistentTypeDefinitions": "off" } }
       }
