@@ -1,6 +1,6 @@
 {
   "name": "sae-audio-devices",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Showcase site for SAE Audio Devices: Next.js on Cloudflare Workers through OpenNext",
   "type": "module",
