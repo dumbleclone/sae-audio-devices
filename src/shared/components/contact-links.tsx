@@ -14,15 +14,15 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/components/ui/tooltip";
+import { LINK } from "@/shared/constants/link";
 import { SITE } from "@/shared/constants/site";
 import { cn } from "@/shared/utils/cn";
 
-const EXTERNAL = { rel: "noopener noreferrer", target: "_blank" } as const;
-
 /**
- * How a visitor writes to Sergio: mail, WhatsApp and the two socials. No
- * forms. Each shows its icon on a phone, its name on a tablet and both on a
- * desktop; a tooltip names the icon alone. What holds them lays them out.
+ * How a visitor writes to Sergio: mail, WhatsApp and the two socials; the
+ * form that sends a Message is on Home's Contact. Each shows its icon on a
+ * phone, its name on a tablet and both on a desktop; a tooltip names the icon
+ * alone. What holds them lays them out.
  */
 export const ContactLinks = () => {
   const t = useTranslations("Footer");
@@ -36,19 +36,19 @@ export const ContactLinks = () => {
       href: SITE.CONTACT.WHATSAPP_URL,
       Icon: IconBrandWhatsappFilled,
       label: t("whatsapp"),
-      ...EXTERNAL,
+      ...LINK.EXTERNAL,
     },
     {
       href: SITE.SOCIAL.INSTAGRAM,
       Icon: IconBrandInstagramFilled,
       label: t("instagram"),
-      ...EXTERNAL,
+      ...LINK.EXTERNAL,
     },
     {
       href: SITE.SOCIAL.FACEBOOK,
       Icon: IconBrandFacebookFilled,
       label: t("facebook"),
-      ...EXTERNAL,
+      ...LINK.EXTERNAL,
     },
   ];
   return links.map(({ Icon, label, ...link }) => (

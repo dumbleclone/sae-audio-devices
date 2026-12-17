@@ -178,7 +178,7 @@ export const CATALOG = {
         ...MAINS,
         [SPEC.OUTPUT]: TAPS,
         [SPEC.POWER]: "18/36 W, 4x 6V6 · 45-85 W, 2/4x 6L6GC / EL34",
-        [SPEC.VERSIONS]: "HRM, non-HRM, Bluesmaster",
+        [SPEC.VERSIONS]: "High Plate, Low Plate, Bluesmaster",
       },
     },
     rocker: {
@@ -218,11 +218,6 @@ export const CATALOG = {
           group: "steel-string-singer",
           stem: "steel-string-singer-02",
           view: VIEW.WIRING,
-        },
-        {
-          group: "steel-string-singer",
-          stem: "steel-string-singer-01",
-          view: VIEW.VALVES,
         },
         {
           group: "steel-string-singer",

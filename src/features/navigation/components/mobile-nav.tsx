@@ -5,7 +5,12 @@ import { cva } from "class-variance-authority";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useCallback, useState } from "react";
 import { ROUTE } from "@/features/i18n/constants/route";
-import { Link, usePathname } from "@/features/i18n/navigation";
+import {
+  type AppHref,
+  homeSection,
+  Link,
+  usePathname,
+} from "@/features/i18n/navigation";
 import { ClampedText } from "@/shared/components/clamped-text";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -15,6 +20,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/shared/components/ui/sheet";
+import { ANCHOR } from "@/shared/constants/anchor";
 import { NAV_ICON } from "../constants/nav-icon";
 import { LocaleSwitch } from "./locale-switch";
 import { ModelList, type NavSection, type RenderLink } from "./model-list";
@@ -41,6 +47,8 @@ export const MobileNav = ({ sections }: MobileNavProps) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  // Contact is a part of Home, so its entry is never the current one.
+  const contact = homeSection(ANCHOR.CONTACT);
 
   // A page of the menu is bold behind its icon; the Models under one are
   // smaller, on its branch.
@@ -61,7 +69,7 @@ export const MobileNav = ({ sections }: MobileNavProps) => {
     </Link>
   );
   const page = (
-    href: (typeof ROUTE)["HOME" | "LAB" | "CONTACT"]["PATH"],
+    href: AppHref,
     name: string,
     Icon: (typeof NAV_ICON)[keyof typeof NAV_ICON]
   ) =>
@@ -123,7 +131,7 @@ export const MobileNav = ({ sections }: MobileNavProps) => {
           {sections.map(section)}
           <div>
             {page(ROUTE.LAB.PATH, t("lab"), NAV_ICON.lab)}
-            {page(ROUTE.CONTACT.PATH, t("contact"), NAV_ICON.contact)}
+            {page(contact, t("contact"), NAV_ICON.contact)}
           </div>
         </nav>
         <div className="mt-auto flex w-full max-w-xs shrink-0 items-center gap-2 px-2 pt-6">

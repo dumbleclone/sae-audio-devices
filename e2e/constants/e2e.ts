@@ -16,8 +16,12 @@ export const E2E = {
     PHONE: { HEIGHT: 844, WIDTH: 390 },
     /** An iPhone 13 Pro Max turned sideways. */
     PHONE_LANDSCAPE: { HEIGHT: 428, WIDTH: 926 },
+    /** A small phone turned sideways, browser bars taking their share. */
+    SHORT: { HEIGHT: 340, WIDTH: 844 },
     /** `md`, where the header takes its menu back. */
     TABLET: { HEIGHT: 1024, WIDTH: 768 },
+    /** A monitor on its side: Home's last two sections fit on it at once. */
+    TALL: { HEIGHT: 2200, WIDTH: 1280 },
     /** A wide laptop: the desktop the hero and the header's width are drawn for. */
     WIDE: { HEIGHT: 900, WIDTH: 1440 },
   },

@@ -78,15 +78,34 @@ for (const path of PAGES) {
 /** More Shift+Tab presses than a page has controls. */
 const MOST_STOPS = 40;
 
-/** Is the focused control the topmost thing where it stands, not covered? */
-const focusClear = () => {
-  const focused = document.activeElement;
-  if (!focused || focused === document.body) {
+/**
+ * Is the focused control the topmost thing where it stands, not covered?
+ * `pansToFields`: WebKit's iPhone never scrolls the page to a focused text
+ * field, since iOS pans to it as its keyboard opens, which Playwright does
+ * not draw; such a field is left out there. WebKit scrolls to a focused
+ * field a frame after the focus, so a covered control is checked again two
+ * frames later. Only then: in CI, Linux WebKit draws without a GPU and a
+ * frame can take a second, which 40 stops cannot each afford.
+ */
+const focusClear = async (pansToFields: boolean) => {
+  const clear = () => {
+    const focused = document.activeElement;
+    if (!focused || focused === document.body) {
+      return true;
+    }
+    if (pansToFields && focused.matches("input, textarea")) {
+      return true;
+    }
+    const { height, left, top, width } = focused.getBoundingClientRect();
+    const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+    return focused.contains(hit);
+  };
+  if (clear()) {
     return true;
   }
-  const { height, left, top, width } = focused.getBoundingClientRect();
-  const hit = document.elementFromPoint(left + width / 2, top + height / 2);
-  return focused.contains(hit);
+  await new Promise(requestAnimationFrame);
+  await new Promise(requestAnimationFrame);
+  return clear();
 };
 
 for (const path of [
@@ -95,6 +114,7 @@ for (const path of [
 ]) {
   test(`${path} never hides the focus under the header`, async ({
     browserName,
+    isMobile,
     page,
   }) => {
     await page.goto(path);
@@ -105,7 +125,10 @@ for (const path of [
       await page.keyboard.press(
         browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab"
       );
-      return (await page.evaluate(focusClear))
+      return (await page.evaluate(
+        focusClear,
+        browserName === "webkit" && isMobile
+      ))
         ? null
         : page.evaluate(() => document.activeElement?.textContent ?? "");
     });

@@ -12,6 +12,8 @@ colors:
   card-night: "#282828"
   muted-ink-day: "#5c5c5c"
   muted-ink-night: "#a3a3a3"
+  toast-success: "#1b5e3b"
+  toast-error: "#a3231c"
 typography:
   display:
     fontFamily: "Russo One, ui-sans-serif, system-ui, sans-serif"
@@ -44,13 +46,16 @@ is short and set beside the object, never over it.
 
 ## Colors
 
-Near-black, near-white and one red.
+Near-black, near-white and one red; a green marks only a sent Message.
 
 - **Valve red** (`#b8322b` day, `#e64f47` night): links, focus ring, accents.
 - **Ground and ink** (`#fafafa` on `#0d0d0d`, swapped at night): the page.
 - **Card** (`#ffffff` day, `#282828` night): menus and raised blocks.
 - **Muted ink** (`#5c5c5c` day, `#a3a3a3` night): secondary text, on the
   ground and on cards.
+- **Toast fills** (`#1b5e3b` green, `#a3231c` red, both themes): the toast
+  that says a Message was sent, or that it failed, is filled with its colour
+  under white words at 7:1 or more, as allonfire's are.
 
 ## Typography
 

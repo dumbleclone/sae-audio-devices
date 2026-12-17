@@ -64,7 +64,8 @@ export const ExplodingAmp = async ({ className }: { className?: string }) => {
       />
       {/* One scene, so the closed amplifier can start low and to the right. */}
       <div className="explode-scene explode-run">
-        {/* The rest of the bench, close behind the closed amplifier. */}
+        {/* The rest of the bench, close behind the closed amplifier. Above the
+            fold, and one of them can be the page's largest paint: eager. */}
         {HERO.PEERS.map((peer) => (
           <div
             className="explode-peer explode-run"
@@ -82,6 +83,7 @@ export const ExplodingAmp = async ({ className }: { className?: string }) => {
               alt=""
               className="size-full"
               cutout
+              eager
               group={peer.group}
               sizes={BIT_SIZES}
               stem={publishedStem(peer)}

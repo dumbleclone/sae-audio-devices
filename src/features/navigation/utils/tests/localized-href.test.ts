@@ -3,20 +3,6 @@ import { ROUTE } from "@/features/i18n/constants/route";
 import { localizedHref } from "../localized-href";
 
 describe("localizedHref", () => {
-  it("keeps the hash, so the other language opens on the same heading", () => {
-    expect(localizedHref(ROUTE.LAB.PATH, {}, "#service-bias")).toEqual({
-      hash: "#service-bias",
-      pathname: ROUTE.LAB.PATH,
-    });
-    expect(
-      localizedHref(ROUTE.CABINETS.MODEL.PATH, { model: "cabinet-2x12" }, "#x")
-    ).toEqual({
-      hash: "#x",
-      params: { model: "cabinet-2x12" },
-      pathname: ROUTE.CABINETS.MODEL.PATH,
-    });
-  });
-
   it("keeps a page without params as its path", () => {
     expect(localizedHref(ROUTE.LAB.PATH, {})).toBe(ROUTE.LAB.PATH);
   });

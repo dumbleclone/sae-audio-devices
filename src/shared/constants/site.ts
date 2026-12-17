@@ -1,3 +1,6 @@
+/** The site's own domain, Sergio's since 2021. */
+const DOMAIN = "sae-audio.it";
+
 /** Sergio's mobile: country, operator, number. */
 const PHONE = ["39", "328", "9231104"] as const;
 
@@ -6,15 +9,16 @@ export const SITE = {
   CONTACT: {
     /**
      * On the site's domain, forwarded to Sergio's own mailbox by Cloudflare
-     * Email Routing (docs/guides/deployment.md, Before going live).
+     * Email Routing (docs/guides/deployment.md, The domain).
      */
-    EMAIL: "info@sae-audio.it",
+    EMAIL: `info@${DOMAIN}`,
     /** The mobile as a page writes it. */
     PHONE_LABEL: `+${PHONE.join(" ")}`,
     PHONE_URL: `tel:+${PHONE.join("")}`,
     /** The same mobile, also his WhatsApp, as wa.me wants it: no + or spaces. */
     WHATSAPP_URL: `https://wa.me/${PHONE.join("")}`,
   },
+  DOMAIN,
   NAME: "SAE Audio Devices",
   /** The link-preview image's alt, as allonfire's apps keep one per app. */
   SHARE_IMAGE_ALT: "The SAE Audio Devices logo",

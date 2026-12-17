@@ -12,6 +12,8 @@ concurrency:
 env:
   SITE_URL: http://localhost:8787
   SITE_INDEXING: unindexed
+  # Cloudflare's bot-check test key, which always passes.
+  NEXT_PUBLIC_BOT_CHECK_SITE_KEY: 1x00000000000000000000AA
 
 # One job per Stage (docs/guides/testing.md, Stages and the hook), each running
 # the Stage's own command, as a Mac and the pre-commit hook do. The jobs run in parallel; build alone waits
@@ -59,6 +61,10 @@ jobs:
           key: playwright-${{ steps.playwright.outputs.version }}
       - name: Install Chromium and WebKit
         run: pnpm exec playwright install chromium webkit --with-deps
+      # The Worker's secret, Cloudflare's bot-check test secret, for the
+      # preview. Only that key: no NEXTJS_ENV, so the production block stays.
+      - name: Worker secrets
+        run: echo 'BOT_CHECK_SECRET_KEY=1x0000000000000000000000000000000AA' > .dev.vars
       - name: Browser and end-to-end tests
         run: pnpm e2e
       - name: Playwright report

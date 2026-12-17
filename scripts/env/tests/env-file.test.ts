@@ -102,6 +102,23 @@ describe("env-file.sh", () => {
     );
   });
 
+  it.each([
+    ["test", "exec wrangler secret put B --env test\n"],
+    // prod is the top-level Worker in wrangler.jsonc: no `--env`.
+    ["prod", "exec wrangler secret put B\n"],
+  ])(
+    "wrangler-secret on %s pipes the value to wrangler secret put and never echoes it",
+    (environment, args) => {
+      stub("pnpm");
+      const result = run("wrangler-secret", file(), "B", environment);
+
+      expect(result.status).toBe(0);
+      expect(result.stdout + result.stderr).not.toContain("quoted");
+      expect(readFileSync(join(dir, "pnpm.in"), "utf8")).toBe("quoted");
+      expect(readFileSync(join(dir, "pnpm.args"), "utf8")).toBe(args);
+    }
+  );
+
   it("refuses a missing or empty key without a value in its message", () => {
     stub("pbcopy");
 

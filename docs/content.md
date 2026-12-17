@@ -13,18 +13,20 @@ and the English copy is written from it.
 - **What:** hand-built, all-valve guitar amplifiers inspired by the sound of
   Dumble amplifiers, speaker cabinets, and lab services (repairs, mods,
   power scaler, pedals).
-- **Domain:** `www.sae-audio.it` (not registered yet; see
-  `docs/guides/deployment.md`).
+- **Domain:** `sae-audio.it`, Sergio's since 2021, registered at Dynadot (at
+  Tophost until 2026-12-17), its DNS on Cloudflare. How it is served:
+  `docs/guides/deployment.md`, The domain.
 - **Contact:**
   - phone: +39 328 9231104, also WhatsApp;
-  - mail: `info@sae-audio.it`, forwarded to Sergio's own mailbox once the
-    domain exists (`docs/brief.md`);
-  - socials: Facebook, Instagram, YouTube (no YouTube link yet).
-- **Contact form:** the document lists one (name, email, subject). Links only
-  for now; the form comes later (`docs/adr/0005`).
-- **Contact section, when it is rebuilt:** carry the line «Con passione e
-  impegno… amplificatori BOUTIQUE di altissima qualità», cut from the Home text
-  below (Iso, 2026-12-11).
+  - mail: `info@sae-audio.it`, forwarded to Sergio's own mailbox by
+    Cloudflare Email Routing (`docs/brief.md`);
+  - socials: Facebook, Instagram, YouTube (no YouTube link yet);
+  - on the site: a part of Home, no page of its own. It opens with the line
+    «Con passione e impegno… amplificatori BOUTIQUE di altissima qualità», cut
+    from the Home text below (Iso, 2026-12-11), then Sergio's phone number (a
+    `tel:` link) and mail, then the form.
+- **Contact form:** the document lists one (name, email, subject). It is
+  built and mails Sergio through Cloudflare (`docs/adr/0005`).
 
 ## Menu
 
@@ -73,7 +75,7 @@ Valve amplifiers, as a head or a combo. Every Model below has a photo folder
 
 | Model | Group | Specs |
 |---|---|---|
-| Overdrive Special (HRM, non-HRM, Bluesmaster versions) | `overdrive-special`, `bluesmaster` | 18/36 W 4x 6V6; 45-85 W 2/4x 6L6GC or EL34; output 4-8-16 ohm; 230 Vac (115 Vac optional) |
+| Overdrive Special (High Plate, Low Plate, Bluesmaster versions) | `overdrive-special`, `bluesmaster` | 18/36 W 4x 6V6; 45-85 W 2/4x 6L6GC or EL34; output 4-8-16 ohm; 230 Vac (115 Vac optional) |
 | Steel String Singer | `steel-string-singer` | 85 W 4x 6L6GC or 130 W 4x 6550; reverb; HI and LO filter; FET volume optional; output 4-8-16 ohm; 230 Vac (115 Vac optional) |
 | Blue Deluxe | `blue-deluxe` | Fender 5E3 modded; 15 W 2x 6V6; output 8 ohm; 230 Vac (115 Vac optional) |
 | Ultraphonix | `ultraphonix` | Fender Bandmaster modded; 45 W 2x 6L6GC or 2x EL34; reverb; channels bridged; output 4-8-16 ohm |
@@ -104,8 +106,9 @@ stored with the site (`pnpm media:audio`) with no player yet.
 - The contact address on the site is `info@sae-audio.it`: it needs the domain
   and Cloudflare Email Routing before it receives mail.
 - The YouTube channel's link: the footer adds it once Sergio sends it.
-- The contact form the document asks for: links only for now (decided
-  2026-12-10); a form needs a mail-sending service and is planned later.
+- The contact form is built and waits only for the domain
+  (`docs/adr/0005`).
+- Sergio approves the privacy page's text (`Privacy.*` in the translations).
 - Audio-video: the page waits for the files and a YouTube link.
 - Ask Sergio about "Clover-Amp", printed on the Dumblelator the site shows
   (`dumblelator-04`).

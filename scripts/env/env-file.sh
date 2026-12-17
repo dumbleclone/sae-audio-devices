@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 # Reads one git-ignored env file (env/.env.test or env/.env.production) without
-# ever printing a value: values leave only through the clipboard (`copy`) or
-# `gh`'s stdin (`gh-secret`, `gh-var`). Allonfire's env-production.sh, renamed
-# because it serves every environment, plus `gh-var`.
+# ever printing a value: values leave only through the clipboard (`copy`), `gh`'s
+# stdin (`gh-secret`, `gh-var`) or wrangler's (`wrangler-secret`). Allonfire's
+# env-production.sh, renamed because it serves every environment, plus `gh-var`
+# and `wrangler-secret`.
 #   keys      <file>                 the key names, one per line
 #   check     <file>                 each empty key; exits 1 when any is empty
 #   copy      <file> <key>           the value onto the macOS clipboard (macOS only)
 #   gh-secret <file> <key> <env>     the value into `gh secret set <key> --env <env>`
 #   gh-var    <file> <key> <env>     the value into `gh variable set <key> --env <env>`
+#   wrangler-secret <file> <key> <env>  the value into `wrangler secret put <key>`
+#                                    on the test or prod Worker (prod is the top level)
 set -euo pipefail
 
 usage() {
-  echo "usage: env-file.sh keys|check <file> | copy <file> <key> | gh-secret|gh-var <file> <key> <env>" >&2
+  echo "usage: env-file.sh keys|check <file> | copy <file> <key> | gh-secret|gh-var|wrangler-secret <file> <key> <env>" >&2
   exit 2
 }
 
@@ -77,6 +80,15 @@ case $command in
     value=$(value_of "$3")
     printf '%s' "$value" | gh variable set "$3" --env "$4" >/dev/null
     echo "set $3 on $4"
+    ;;
+  wrangler-secret)
+    [ $# -eq 4 ] || usage
+    value=$(value_of "$3")
+    # macOS bash 3.2 calls an empty array unbound under set -u, hence the +.
+    target=()
+    [ "$4" = prod ] || target=(--env "$4")
+    printf '%s' "$value" | pnpm exec wrangler secret put "$3" ${target[@]+"${target[@]}"} >/dev/null
+    echo "set $3 on the $4 Worker"
     ;;
   *) usage ;;
 esac
