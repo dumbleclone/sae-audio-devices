@@ -7,6 +7,9 @@ The site runs on the Cloudflare Workers free plan through OpenNext:
   localized 404: the catch-all `[locale]/[...rest]`, for any path no page
   claims, and a `[model]` page asked for a slug it does not have. Neither reads
   nor writes anything, so neither needs a cache or binding.
+- The Worker also runs one Route Handler, `/api/message`, which sends a
+  Message from Home's Contact (ADR 0005). It reads one Worker secret,
+  `BOT_CHECK_SECRET_KEY`, and the `EMAIL` binding.
 - The incremental cache is the read-only `staticAssetsIncrementalCache`.
 - There is no KV, D1, Durable Object, R2 incremental cache or queue.
 

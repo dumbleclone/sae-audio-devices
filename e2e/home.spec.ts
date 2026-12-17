@@ -104,5 +104,6 @@ test("a card's photo morphs into its page; a change of language does not", async
   await english.click();
   await expect(page).toHaveURL(ENGLISH_MODEL);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  expect(await morphs()).toBe(1);
+  // None counted: the other language is a page loaded anew, with nothing to morph.
+  expect(await morphs()).toBe(0);
 });

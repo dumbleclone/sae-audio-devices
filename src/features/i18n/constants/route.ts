@@ -16,8 +16,8 @@ export const ROUTE = {
   CABINETS: {
     MODEL: { IT: "/cabinet/[model]", PATH: "/cabinets/[model]" },
   },
-  CONTACT: { IT: "/contatti", PATH: "/contact" },
   HOME: { IT: ROOT, PATH: ROOT },
   LAB: { IT: "/laboratorio", PATH: "/lab" },
   OFFLINE: { IT: PWA.PATH.OFFLINE, PATH: PWA.PATH.OFFLINE },
+  PRIVACY: { IT: "/privacy", PATH: "/privacy" },
 } as const;

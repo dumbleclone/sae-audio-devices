@@ -25,6 +25,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       SITE_URL: ${{ vars.SITE_URL }}
       SITE_INDEXING: ${{ vars.SITE_INDEXING }}
+      NEXT_PUBLIC_BOT_CHECK_SITE_KEY: ${{ vars.NEXT_PUBLIC_BOT_CHECK_SITE_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5

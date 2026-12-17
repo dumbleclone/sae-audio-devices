@@ -1,7 +1,8 @@
+import { hasLocale } from "next-intl";
 import { defineRouting } from "next-intl/routing";
 import { ROUTE } from "./constants/route";
 
-const { AMPLIFIERS, CABINETS, CONTACT, HOME, LAB, OFFLINE } = ROUTE;
+const { AMPLIFIERS, CABINETS, HOME, LAB, OFFLINE, PRIVACY } = ROUTE;
 
 /** One route's address in each language, as `pathnames` takes it. */
 const addresses = <En extends string, It extends string>({
@@ -24,11 +25,15 @@ export const routing = defineRouting({
   pathnames: {
     [AMPLIFIERS.MODEL.PATH]: addresses(AMPLIFIERS.MODEL),
     [CABINETS.MODEL.PATH]: addresses(CABINETS.MODEL),
-    [CONTACT.PATH]: addresses(CONTACT),
     [HOME.PATH]: addresses(HOME),
     [LAB.PATH]: addresses(LAB),
     [OFFLINE.PATH]: addresses(OFFLINE),
+    [PRIVACY.PATH]: addresses(PRIVACY),
   },
 });
 
 export type Locale = (typeof routing.locales)[number];
+
+/** A routed language, or Italian for anything else. */
+export const languageOf = (locale: string): Locale =>
+  hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;

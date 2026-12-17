@@ -16,7 +16,7 @@ const LabPage = async () => {
     <Page className="overflow-x-clip">
       <div className="mx-auto w-full max-w-3xl">
         <SectionTitle>
-          <PageHeading className="text-[clamp(2.25rem,7vw,3.25rem)] sm:text-[clamp(2.25rem,7vw,3.25rem)]">
+          <PageHeading display>
             <TitleText icon={NAV_ICON.lab}>{t("title")}</TitleText>
           </PageHeading>
         </SectionTitle>

@@ -13,10 +13,12 @@ every file under `src/` and `scripts/`. Adapted from allonfire's
   never a name that carries its value (`VERSION.CURRENT`, not `V1`).
 
   The owners in this repo:
-  - `SITE`: name, contact links, social links (`src/shared/constants/site.ts`);
+  - `SITE`: name, domain, contact links, social links
+    (`src/shared/constants/site.ts`);
   - `MEDIA`: widths, extensions, content types, cache header, where the files live
     (`src/features/media/constants/media.ts`);
   - `HTTP`: header names and values, statuses (`src/shared/constants/http.ts`);
+  - `LINK`: how the site's links behave (`src/shared/constants/link.ts`);
   - `ROUTE`: every page's address, internal and Italian
     (`src/features/i18n/constants/route.ts`);
   - `ANCHOR`: the Home sections with a `#` address
@@ -43,6 +45,11 @@ every file under `src/` and `scripts/`. Adapted from allonfire's
   - `PWA`: the service worker's and the Offline page's paths and timings
     (`src/features/pwa/constants/pwa.ts`);
   - `TOAST`: the options a toast is sent with (`src/shared/constants/toast.ts`);
+  - `MESSAGE`: a Message's fields, limits, errors, statuses and the bot check's
+    addresses (`src/features/message/constants/message.ts`);
+  - `MAIL`: how a Message is mailed, server only
+    (`src/features/message/constants/mail.ts`); the mailbox it goes to is
+    each Worker's `MAIL_TO` var, so Sergio's stays out of the browser's code;
   - `MACOS`: what macOS leaves on a non-Apple volume
     (`src/shared/constants/macos.ts`);
   - `WORKER`: the Worker's free-plan limits (`scripts/ci/constants/worker.ts`);

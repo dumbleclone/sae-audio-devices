@@ -28,11 +28,12 @@ picked by hand.
 
 ## Capabilities and Constraints
 
-- A showcase: no cart, no checkout. Contact is by phone, WhatsApp, mail and
-  socials; a contact form comes later (docs/adr/0005).
+- A showcase: no cart, no checkout. Contact is by phone, WhatsApp, mail,
+  socials and the form on Home's Contact (docs/adr/0005).
 - Italian is the source language; English is written from it.
 - Static pages on Cloudflare Workers free (docs/adr/0004).
-- Domain words are in `CONTEXT.md`: Model, Model kind, Group.
+- Domain words are in `CONTEXT.md`: Model, Model kind, Group, Contact,
+  Message.
 - Open: the YouTube channel's link, the audio-video page, and the "Clover-Amp"
   name on some photos (`docs/content.md`, Open points).
 

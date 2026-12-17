@@ -14,6 +14,8 @@ import { address, localePath, localeSegment } from "./utils/locale-path";
 import { expectNotFound } from "./utils/not-found";
 
 const EN_HOME = localePath("en");
+/** Contact had a page of its own; it is now a part of Home. */
+const OLD_CONTACT = { IT: "/contatti", PATH: "/contact" } as const;
 
 test("/ serves Italian without a prefix", async ({ page }) => {
   await page.goto(METADATA.PATH.ROOT);
@@ -85,9 +87,20 @@ test("serves translated addresses", async ({ page }) => {
 
 test("sends an internal address to its Italian one", async ({ page }) => {
   // The internal path, as a visitor who types it would.
-  await page.goto(ROUTE.CONTACT.PATH);
-  await expect(page).toHaveURL(address(ROUTE.CONTACT.PATH, "it"));
+  await page.goto(ROUTE.LAB.PATH);
+  await expect(page).toHaveURL(address(ROUTE.LAB.PATH, "it"));
 });
+
+for (const [path, title] of [
+  [OLD_CONTACT.IT, IT.Common.NotFound.title],
+  [localePath("en", OLD_CONTACT.PATH), EN.Common.NotFound.title],
+] as const) {
+  test(`the old Contact address ${path} answers the localized 404`, async ({
+    page,
+  }) => {
+    await expectNotFound(page, path, title);
+  });
+}
 
 test("every page carries the security headers and noindex off production", async ({
   request,

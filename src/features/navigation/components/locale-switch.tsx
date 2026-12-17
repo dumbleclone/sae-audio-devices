@@ -3,7 +3,7 @@
 import { IconLanguage } from "@tabler/icons-react";
 import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/features/i18n/navigation";
+import { getPathname, usePathname } from "@/features/i18n/navigation";
 import { routing } from "@/features/i18n/routing";
 import { ClampedText } from "@/shared/components/clamped-text";
 import { buttonVariants } from "@/shared/components/ui/button";
@@ -28,41 +28,49 @@ export const LocaleSwitch = ({ labelled = false }: { labelled?: boolean }) => {
   const params = useParams();
   const name = t("otherLanguage");
   const hash = useLocationHash();
-  const href = localizedHref(pathname, params, hash);
+  const page = localizedHref(pathname, params);
 
   return routing.locales
     .filter((other) => other !== locale)
     .map((other) => {
-      const link = {
-        href,
+      // A plain link, so the browser loads the page anew. Italian is at `/`:
+      // its link goes through the proxy, which redirects `/it/…` there and
+      // sets the language, and a navigation inside the page that followed the
+      // redirect sometimes kept the English header under the Italian page.
+      const href = `${getPathname({ forcePrefix: true, href: page, locale: other })}${hash}`;
+      // `hrefLang` is also what marks it as a link that keeps the section,
+      // writing the `href` itself when pressed before React does.
+      const language = {
         hrefLang: other,
         lang: other,
-        locale: other,
+        suppressHydrationWarning: true,
       };
 
       return labelled ? (
-        <Link
+        <a
           className={cn(
             buttonVariants(),
             "h-auto min-h-10 min-w-0 flex-1 py-1 text-base"
           )}
+          href={href}
           key={other}
-          {...link}
+          {...language}
         >
           <IconLanguage aria-hidden="true" className="size-5" />
           <ClampedText>{name}</ClampedText>
-        </Link>
+        </a>
       ) : (
         <Tooltip key={other}>
           <TooltipTrigger
             render={
-              <Link
+              <a
                 aria-label={name}
                 className={cn(
                   buttonVariants({ size: "icon", variant: "outline" }),
                   "pointer-coarse:size-11 size-9"
                 )}
-                {...link}
+                href={href}
+                {...language}
               />
             }
           >

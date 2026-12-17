@@ -9,7 +9,7 @@ const sitemap = () =>
     [
       ROUTE.HOME.PATH,
       ROUTE.LAB.PATH,
-      ROUTE.CONTACT.PATH,
+      ROUTE.PRIVACY.PATH,
       ...CATALOG.SLUG.map(modelHref),
     ],
     env.SITE_URL
