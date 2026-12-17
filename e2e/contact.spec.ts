@@ -164,6 +164,15 @@ test("the site takes a post from its own page and refuses another site's", async
   expect(other.status()).toBe(HTTP.STATUS.FORBIDDEN);
 });
 
+test("the site answers a post with no form in it as a bad request", async ({
+  request,
+}) => {
+  const empty = await request.post(MESSAGE.SEND.PATH, {
+    headers: { [HTTP.HEADER.SEC_FETCH_SITE]: HTTP.VALUE.SAME_ORIGIN },
+  });
+  expect(empty.status()).toBe(HTTP.STATUS.BAD_REQUEST);
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
