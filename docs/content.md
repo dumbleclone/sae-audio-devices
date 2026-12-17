@@ -26,7 +26,8 @@ and the English copy is written from it.
     from the Home text below (Iso, 2026-12-11), then Sergio's phone number (a
     `tel:` link) and mail, then the form.
 - **Contact form:** the document lists one (name, email, subject). It is
-  built and mails Sergio through Cloudflare (`docs/adr/0005`).
+  live on `sae-audio.it` since 2026-12-17 and mails Sergio through Cloudflare
+  (`docs/adr/0005`); `info@sae-audio.it` forwards to him as well.
 
 ## Menu
 
@@ -103,11 +104,7 @@ stored with the site (`pnpm media:audio`) with no player yet.
 
 ## Open points
 
-- The contact address on the site is `info@sae-audio.it`: it needs the domain
-  and Cloudflare Email Routing before it receives mail.
 - The YouTube channel's link: the footer adds it once Sergio sends it.
-- The contact form is built and waits only for the domain
-  (`docs/adr/0005`).
 - Sergio approves the privacy page's text (`Privacy.*` in the translations).
 - Audio-video: the page waits for the files and a YouTube link.
 - Ask Sergio about "Clover-Amp", printed on the Dumblelator the site shows
