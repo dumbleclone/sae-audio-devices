@@ -1,9 +1,10 @@
 # The contact form sends through Cloudflare Email
 
 **Status:** decided 2026-12-11, built 2026-12-17, the day `sae-audio.it` moved
-to Cloudflare. Both Workers bind `EMAIL` (`docs/guides/deployment.md`, The
-domain); a send that fails ends in the error toast, which points to the email
-and the phone.
+to Cloudflare, and live on prod the same day (0.3.0). Both Workers bind
+`EMAIL`, from `sae-audio.it` onboarded in Email Sending
+(`docs/guides/deployment.md`, The domain); a send that fails ends in the error
+toast, which points to the email and the phone.
 
 A visitor fills name, email, subject and message, presses Send and reads
 "Message sent" (Sergio's own document asks for the subject, `docs/content.md`):
