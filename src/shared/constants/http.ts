@@ -25,6 +25,7 @@ export const HTTP = {
     X_ROBOTS_TAG: "x-robots-tag",
   },
   STATUS: {
+    BAD_REQUEST: 400,
     FORBIDDEN: 403,
     NOT_FOUND: 404,
     OK: 200,

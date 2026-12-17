@@ -125,7 +125,11 @@ plan is left to lapse in August 2027.
   the two equal): Sergio's hotmail on prod, the builder's own mailbox on test,
   so a test Message never reaches Sergio. Each is a destination verified in
   Email Routing (its owner clicked the link once; the account's own address
-  needs no click).
+  needs no click). `sae-audio.it` is onboarded in Email Sending (2026-12-17),
+  which added `cf-bounce` MX and SPF, its DKIM key and `_dmarc`
+  (`p=reject`). Without it a send took Email Routing's legacy path: the
+  binding answered fine and Outlook never delivered the mail. Email Sending
+  shows each send's delivery and bounces.
 - **`info@`:** Email Routing forwards it to Sergio's hotmail.
 - **Bot check:** one Turnstile widget, "sae-audio.it contact form", for
   `sae-audio.it` and the test Worker's `workers.dev` host; its keys are in both
