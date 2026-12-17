@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Production Worker; `--env=test` deploys the test one (docs/guides/deployment.md).
+  "name": "sae-audio-devices",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-10",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // No R2, KV, D1 or images binding: pages and media are static assets
+  // (docs/adr/0001, docs/adr/0004). The service must match this Worker's own name.
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "sae-audio-devices" }
+  ],
+  // The domain, a Custom Domain made in the dashboard first: a deploy that
+  // only repeats it needs no Workers Routes permission (docs/guides/deployment.md).
+  "routes": [{ "pattern": "sae-audio.it", "custom_domain": true }],
+  // Sends a Message to Sergio's verified address only (docs/adr/0005); the
+  // code mails `MAIL_TO`, which must match it.
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "sergio74.asso@hotmail.com" }
+  ],
+  "vars": { "MAIL_TO": "sergio74.asso@hotmail.com" },
+  "env": {
+    "test": {
+      "name": "sae-audio-devices-test",
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "sae-audio-devices-test"
+        }
+      ],
+      // `routes` is inherited: the test Worker stays on workers.dev only.
+      "routes": [],
+      "workers_dev": true,
+      // Bindings and vars are not inherited. A test Message goes to the
+      // builder's verified address, never to Sergio.
+      "send_email": [
+        { "name": "EMAIL", "destination_address": "dumbleclone@live.it" }
+      ],
+      "vars": { "MAIL_TO": "dumbleclone@live.it" }
+    }
+  }
+}

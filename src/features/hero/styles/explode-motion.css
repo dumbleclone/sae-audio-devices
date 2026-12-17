@@ -1,0 +1,235 @@
+/* The motion of the exploding amplifier (explode.css has its still base): where
+   scroll timelines exist, motion is welcome and the screen is tall enough, the
+   stage pins, starts closed and opens as the page scrolls. */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 36rem) {
+    /* One cell: the stage pinned behind, the words scrolling over it. */
+    .explode-track {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      view-timeline: --explode block;
+      /* The scroll starts under the header, so the first turn of it counts. */
+      view-timeline-inset: var(--header-height) 0px;
+    }
+
+    .explode-copy,
+    .explode-stage {
+      grid-area: 1 / 1;
+    }
+
+    .explode-copy {
+      position: relative;
+      z-index: 20;
+      min-width: 0;
+    }
+
+    .explode-stage {
+      /* How much of itself the amplifier keeps once apart (explode.css). */
+      --dim: var(--dim-wide);
+      /* Closed, the amplifier sits in the low right corner, a little smaller. */
+      --from-x: 0cqw;
+      --from-y: 22cqh;
+      --from-scale: 1.05;
+      position: sticky;
+      top: var(--header-height);
+      z-index: 0;
+      align-self: start;
+      height: clamp(24rem, calc(100svh - var(--header-height)), 70rem);
+      animation-name: explode-dim;
+    }
+
+    .explode-beat {
+      min-height: clamp(11rem, 28svh, 17rem);
+    }
+
+    .explode-beat-peak {
+      min-height: clamp(13rem, 34svh, 21rem);
+    }
+
+    /* The first words stand in the middle of the first screen. */
+    .explode-intro {
+      justify-content: center;
+      min-height: calc(100svh - var(--header-height));
+    }
+
+    /* Longhands: the minifier rewrites a nameless `animation: linear both` as
+       `animation: none`, which loses both. The burst is over at 68%, so the
+       rest of the scroll holds it. */
+    .explode-run,
+    .explode-stage {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --explode;
+      animation-range: contain 0% contain 68%;
+    }
+
+    .explode-scene {
+      /* It grows from the amplifier's own middle as it opens. */
+      transform-origin: var(--center) var(--middle);
+      animation-name: explode-settle;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+    }
+
+    .explode-peer {
+      display: block;
+      animation-name: explode-peer;
+    }
+
+    .explode-layer-head {
+      animation-name: explode-head;
+    }
+
+    .explode-box > .explode-solid {
+      animation-name: explode-solid, explode-travel;
+      animation-timing-function: linear, cubic-bezier(0.45, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .explode-tilt {
+      animation-name: explode-tilt;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+    }
+
+    /* The amplifier opens first; the parts follow, each in its own time. */
+    .explode-bit {
+      animation-name: explode-bit;
+      animation-timing-function: cubic-bezier(0.2, 0.6, 0.2, 1);
+      animation-range-start: contain calc(6% + var(--lag) * 1%);
+      will-change: transform, opacity;
+    }
+
+    .explode-glow {
+      animation-name: explode-glow;
+    }
+
+    /* Not over the closed amplifier, where it would wash out its edge. */
+    .explode-stage::after {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --explode;
+      animation-range: contain 0% contain 14%;
+      animation-name: explode-scrim;
+    }
+
+    /* How far the story is read: a line under the header, left to right. It
+       runs the whole scroll, past the end of the burst. */
+    .explode-progress {
+      position: sticky;
+      /* The whole screen wide, though the page it sits in is not. */
+      width: 100vw;
+      top: var(--header-height);
+      z-index: 30;
+      display: block;
+      grid-area: 1 / 1;
+      height: 3px;
+      margin-bottom: -3px;
+      margin-left: calc(50% - 50vw);
+      background-color: var(--primary);
+      transform-origin: left;
+      animation-name: explode-progress;
+      animation-range: contain 0% contain 100%;
+    }
+
+    /* Keeps the words readable over what flies behind them. */
+    .explode-stage::after {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      content: "";
+    }
+  }
+
+  /* Wide: the words take the left, set well in, over the burst's edge. */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 36rem) and (
+      width >= 64rem
+    ) {
+    .explode-copy {
+      /* Ends before the amplifier and the gear begin: nothing under a line. */
+      width: 45%;
+    }
+
+    .explode-stage {
+      --center: 73cqw;
+      --reach-x: 30cqw;
+      --unit: min(0.5cqw, 0.72cqh);
+    }
+
+    .explode-stage::after {
+      background: linear-gradient(
+        90deg,
+        var(--background) 30%,
+        color-mix(in srgb, var(--background) 80%, transparent) 46%,
+        transparent 58%
+      );
+    }
+  }
+
+  /* A narrower desktop: room first, a letter may cross the gear. */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 36rem) and (
+      64rem <= width < 80rem
+    ) {
+    .explode-copy {
+      width: 55%;
+    }
+  }
+
+  /* Narrow: the words at the top, the closed amplifier as big as the screen
+     takes, standing at its foot; later words scroll across it, so it fades
+     further back. */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 36rem) and (
+      width < 64rem
+    ) {
+    .explode-stage {
+      --middle: 40cqh;
+      --dim: var(--dim-narrow);
+      /* Never so big on a short, wide window that it climbs into the words. */
+      --unit: min(0.7cqw, 0.55cqh);
+      --from-scale: 1.15;
+      --from-x: 3cqw;
+      /* Towards the foot: half the amplifier's height and some air, more of it
+         the taller the screen. */
+      --air: clamp(5cqh, (100cqh - 36rem) * 0.6, 12cqh);
+      --from-y: calc(
+        100cqh -
+        var(--middle) -
+        var(--unit) *
+        21.5 *
+        var(--from-scale) -
+        var(--air)
+      );
+      /* Words cross the picture from the first turn: it steps back at once. */
+      animation-range: contain 0% contain 14%;
+    }
+
+    /* Starting higher, the layers have less room to rise. */
+    .explode-layer-grille {
+      --travel: 22cqh;
+    }
+
+    .explode-layer-panel {
+      --travel: 13cqh;
+    }
+
+    .explode-layer-wiring {
+      --travel: -3cqh;
+    }
+
+    .explode-layer-valves {
+      --travel: -13cqh;
+    }
+
+    .explode-layer-cabinet {
+      --travel: -21cqh;
+    }
+
+    /* The words come down from the top edge by what the screen can spare. */
+    .explode-intro {
+      justify-content: flex-start;
+      padding-top: calc(1.5rem + clamp(0rem, (100svh - 40rem) / 3, 5rem));
+    }
+  }
+}

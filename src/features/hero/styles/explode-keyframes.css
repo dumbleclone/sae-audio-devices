@@ -1,0 +1,168 @@
+/* What the exploding amplifier does along the scroll (explode.css): closed at
+   the top, apart by about two thirds of the way and held there. The
+   percentages are of that opening stretch. */
+
+/* From low right, where it sits closed, to its place among its parts. */
+@keyframes explode-settle {
+  0%,
+  5% {
+    transform: translate3d(var(--from-x), var(--from-y), 0)
+      scale(var(--from-scale));
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* The other gear steps away as the amplifier starts to open. */
+@keyframes explode-peer {
+  0%,
+  4% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  35%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -8cqh, 0) scale(0.86);
+  }
+}
+
+/* Closed, the head is the picture. It swells a little and dissolves into the
+   layers under it as they start to part. */
+@keyframes explode-head {
+  0%,
+  5% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  35%,
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+/* Whole from the start, hidden by the head until it thins. */
+@keyframes explode-solid {
+  0% {
+    opacity: 0;
+  }
+
+  3%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Out to its own `--travel`. */
+@keyframes explode-travel {
+  0%,
+  5% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, var(--travel), 0);
+  }
+}
+
+@keyframes explode-tilt {
+  0%,
+  5% {
+    transform: perspective(1000px) rotateX(0deg);
+  }
+
+  100% {
+    transform: perspective(1000px) rotateX(18deg);
+  }
+}
+
+/* Out of the amplifier, to its own place around it, appearing as it flies so
+   that none is seen heaped on the amplifier. */
+@keyframes explode-bit {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.2);
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--x), var(--y), 0) rotate(var(--turn)) scale(1);
+  }
+}
+
+/* The amplifier steps back as it opens, leaving the words in front. */
+@keyframes explode-dim {
+  0%,
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: var(--dim);
+  }
+}
+
+/* Behind the amplifier, it moves less than any part. */
+@keyframes explode-glow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -6cqh, 0);
+  }
+}
+
+@keyframes explode-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes explode-ink {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes explode-rise {
+  from {
+    translate: 0 2rem;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes explode-leave {
+  to {
+    opacity: 0.15;
+    scale: 0.94;
+    translate: 0 -1.5rem;
+  }
+}
+
+@keyframes explode-scrim {
+  from {
+    opacity: 0;
+  }
+}

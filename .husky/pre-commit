@@ -1,0 +1,7 @@
+# Staged files first: Tailwind classes rewritten to their canonical spelling,
+# then Biome writes what it can fix and fails on any error or warning
+# (`lint-staged` in package.json).
+pnpm exec lint-staged --allow-empty
+# Then every Stage but build, in order, as CI runs them: static, test, e2e
+# (docs/guides/testing.md, Stages and the hook).
+pnpm check

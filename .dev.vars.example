@@ -1,0 +1,4 @@
+NEXTJS_ENV=development
+# The bot check's secret key, read by the Worker. Cloudflare's test secret
+# always passes; each environment's own is a Worker secret (deployment.md).
+BOT_CHECK_SECRET_KEY=1x0000000000000000000000000000000AA

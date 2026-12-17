@@ -1,0 +1,259 @@
+{
+  "Common": {
+    "Error": {
+      "description": "This page stopped unexpectedly.",
+      "reference": "Reference {digest}",
+      "retry": "Try again",
+      "title": "Something went wrong"
+    },
+    "NotFound": {
+      "back": "Back to the start",
+      "lost": "Looks like you lost your way.",
+      "title": "Page not found"
+    },
+    "Offline": {
+      "banner": {
+        "description": "Waiting for the network",
+        "title": "No connection"
+      },
+      "description": "This page needs the network. Check your connection.",
+      "retry": "Try again",
+      "title": "No connection"
+    },
+    "Toast": {
+      "close": "Close notification",
+      "region": "Notifications"
+    }
+  },
+  "Contact": {
+    "phone": "Phone",
+    "form": {
+      "email": "Email",
+      "errors": {
+        "email": "Write a valid email address.",
+        "required": "This field is required.",
+        "tooLong": "The text is too long.",
+        "tooShort": "The message is too short."
+      },
+      "failed": "The message was not sent. You can email Sergio or call him.",
+      "message": "Message",
+      "name": "Name",
+      "privacy": "Your data is used only to reply to you.",
+      "noScript": "The form needs JavaScript. You can email Sergio or call him.",
+      "privacyLink": "Privacy",
+      "send": "Send",
+      "sending": "Sending",
+      "sent": "Message sent. Sergio will reply soon.",
+      "subject": "Subject"
+    },
+    "intro": "With passion and care, drawing on the experience of many years, Sergio builds BOUTIQUE amplifiers of the highest quality, with materials chosen to give their best.",
+    "mail": {
+      "email": "Email",
+      "language": "Lingua del sito",
+      "languages": {
+        "en": "inglese",
+        "it": "italiano"
+      },
+      "name": "Nome"
+    },
+    "title": "Contacts"
+  },
+  "Footer": {
+    "email": "Email",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "label": "Contacts",
+    "top": "Back to top",
+    "whatsapp": "WhatsApp"
+  },
+  "Home": {
+    "amplifiers": {
+      "body": "Hand-built just outside Bergamo, one at a time.",
+      "lead": "All tubes."
+    },
+    "cabinets": {
+      "body": "Shell and baffles assembled by hand to Dumble specifications.",
+      "lead": "Birch plywood."
+    },
+    "card": {
+      "details": "Details of {name}",
+      "discover": "Discover"
+    },
+    "hero": {
+      "intro": {
+        "eyebrow": "Bergamo, since 2008",
+        "body": "A small workshop just outside Bergamo, working in professional audio amplification for musical instruments. Founded by Sergio Assolari in 2008.",
+        "short": "Amplification for musical instruments, just outside Bergamo. Sergio Assolari’s workshop."
+      },
+      "valves": {
+        "title": "All tubes",
+        "body": "Amplifiers and electronics inspired by the sound of the legendary Dumble Amplifiers. Tubes selected by hand, custom Heyboer transformers from Michigan, USA.",
+        "short": "Inspired by the legendary Dumbles. Selected tubes, Heyboer transformers."
+      },
+      "wiring": {
+        "title": "Point-to-point wiring",
+        "body": "Silver-plated PTFE wire, bakelite eyelet boards (no turret boards), capacitors and resistors chosen for each use, a laser-cut aluminium chassis, anodised and screen-printed.",
+        "short": "Silver-plated PTFE wire, bakelite boards, aluminium chassis."
+      },
+      "stage": {
+        "title": "For stage and studio",
+        "body": "Extremely dynamic, with enveloping harmonics, for professional and amateur guitarists. Carefully made cabinets that are good to look at too.",
+        "short": "Dynamic, enveloping harmonics, carefully made cabinets."
+      }
+    },
+    "labLink": "All Lab services",
+    "parts": {
+      "head": {
+        "alt": "Ultraphonix head seen from the front"
+      }
+    }
+  },
+  "Kind": {
+    "accessory": "Accessory",
+    "amplifier": "Amplifier",
+    "cabinet": "Cabinet"
+  },
+  "Lab": {
+    "photo": "{name}, photo {number}",
+    "services": {
+      "bias": "Tube and transistor matching, bias adjustment.",
+      "build": "Hand-made tube amplifiers, specialising in Dumble Overdrive Special models, and custom models built to your specification.",
+      "cabinets": "Speaker cabinets.",
+      "pedals": "Hand-made Overdrive-Boost Custom guitar pedals.",
+      "pickups": "Pickup replacement, wiring and mods.",
+      "powerScaler": "Fitting the SAE-Audio Power Scaler power reducer to tube amplifiers.",
+      "recone": "Speaker reconing.",
+      "repair": "Repairs, mods, servicing and restoration of guitar and bass amplifiers."
+    },
+    "title": "Lab services",
+    "titles": {
+      "bias": "Tubes and bias",
+      "build": "Custom amplifiers",
+      "cabinets": "Speaker cabinets",
+      "pedals": "Custom pedals",
+      "pickups": "Pickups and wiring",
+      "powerScaler": "Power Scaler",
+      "recone": "Reconing",
+      "repair": "Repairs and restoration"
+    }
+  },
+  "Metadata": {
+    "description": "Hand-built tube amplifiers and cabinets from near Bergamo, Italy."
+  },
+  "Model": {
+    "features": "Features",
+    "gallery": "Photos",
+    "preview": {
+      "close": "Close",
+      "next": "Next",
+      "previous": "Previous",
+      "title": "Full screen photo"
+    },
+    "specs": "Specifications",
+    "view": {
+      "controls": "{name}, close-up of the controls",
+      "corner": "{name}, metal corner protector",
+      "front": "{name}, front view",
+      "jack": "{name}, jack socket on the back",
+      "rear": "{name}, rear view",
+      "stack": "{name} on top of a cabinet",
+      "valves": "{name}, tubes and transformers",
+      "wiring": "{name}, internal wiring"
+    }
+  },
+  "Models": {
+    "blue-deluxe": {
+      "features": {
+        "circuit": "Modified Fender 5E3 circuit."
+      },
+      "summary": "A modified Fender 5E3 at 15 W."
+    },
+    "cabinet-1x12": {
+      "features": {
+        "back": "Closed or semi open-back, with an oval at the rear.",
+        "custom": "Custom cabinets on request."
+      },
+      "summary": "One speaker, shell and baffle assembled by hand to Dumble specifications."
+    },
+    "cabinet-2x12": {
+      "features": {
+        "back": "Closed or semi open-back, with an oval at the rear.",
+        "custom": "Custom cabinets on request."
+      },
+      "summary": "Two speakers, shell and baffle assembled by hand to Dumble specifications."
+    },
+    "dumblelator": {
+      "features": {
+        "modelOne": "Model I: send, return and bright controls.",
+        "modelTwo": "Model II: send, return, recover and bright controls.",
+        "stereo": "Optional stereo output."
+      },
+      "summary": "Runs the effects loop: it connects your pedal chain to the amp’s send and return without losing signal quality."
+    },
+    "overdrive-special": {
+      "features": {
+        "format": "Head or combo."
+      },
+      "summary": "Inspired by the Dumble Overdrive Special, in High Plate, Low Plate or Bluesmaster versions."
+    },
+    "rocker": {
+      "features": {
+        "circuit": "Trainwreck circuits."
+      },
+      "summary": "Trainwreck circuits, at 30 W or 18 W."
+    },
+    "steel-string-singer": {
+      "features": {
+        "fet": "Optional FET volume.",
+        "filters": "HI and LO filters.",
+        "reverb": "Reverb."
+      },
+      "summary": "All-tube, up to 130 W, with reverb."
+    },
+    "ultraphonix": {
+      "features": {
+        "bridged": "Bridged channels.",
+        "circuit": "Modified Fender Bandmaster circuit.",
+        "reverb": "Reverb."
+      },
+      "summary": "A modified Fender Bandmaster at 45 W, with reverb."
+    }
+  },
+  "Nav": {
+    "allAmplifiers": "All amplifiers",
+    "allCabinets": "All cabinets",
+    "amplifiers": "Amplifiers",
+    "cabinets": "Cabinets",
+    "close": "Close",
+    "contact": "Contacts",
+    "home": "Home",
+    "lab": "Lab",
+    "menu": "Menu",
+    "otherLanguage": "Italiano",
+    "primary": "Main",
+    "skip": "Skip to content",
+    "theme": {
+      "dark": "Dark theme",
+      "label": "Theme",
+      "light": "Light theme"
+    }
+  },
+  "Privacy": {
+    "collected": "The form collects your name, your email, the subject and the text of your message.",
+    "controller": "What you write in the contact form is received and handled by Sergio Assolari, who answers at {phone} and {email}.",
+    "processors": "The site is served by Cloudflare, which also runs the check against bots and sends the email.",
+    "rights": "You can ask Sergio to see, correct or delete your data, and you can complain to the Italian data protection authority (Garante per la protezione dei dati personali).",
+    "title": "Privacy",
+    "use": "They are used only to reply to you. The site keeps no copy: the message reaches Sergio by email."
+  },
+  "Specs": {
+    "chassis": "Format",
+    "mains": "Mains",
+    "mainsOption": "Optional mains",
+    "output": "Output impedance",
+    "power": "Power",
+    "speakers": "Speakers (mainly)",
+    "versions": "Versions",
+    "wood": "Birch plywood"
+  }
+}

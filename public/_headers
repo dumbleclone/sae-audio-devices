@@ -1,0 +1,10 @@
+# Workers static assets: the service worker is asked for again on every
+# visit, so a new build's reaches the browser (next.config.ts covers it
+# under `next start`).
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Media: every name carries its content hash, so a file never changes and
+# every cache keeps it a year (docs/adr/0001, MEDIA.CACHE.CONTROL).
+/media/*
+  Cache-Control: public, max-age=31536000, immutable

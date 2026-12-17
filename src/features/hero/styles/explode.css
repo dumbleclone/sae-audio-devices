@@ -1,0 +1,161 @@
+/* The exploding amplifier (docs/design/journey.md). The base is complete and
+   still: the words, and the amplifier already blown apart. Where scroll
+   timelines exist, motion is welcome and the screen is tall enough, the stage
+   pins, starts closed and opens as the page scrolls. No script takes part. */
+
+.explode-glow {
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+
+.explode-stage {
+  /* Where the amplifier's middle sits in the stage. */
+  --center: 50cqw;
+  --middle: 50cqh;
+  /* How far a loose component can fly from the middle. */
+  --reach-x: 44cqw;
+  --reach-y: 43cqh;
+  /* A hundredth of the amplifier's width. */
+  --unit: min(0.7cqw, 1.05cqh);
+  position: relative;
+  height: clamp(20rem, 60svh, 36rem);
+  container-type: size;
+  overflow: hidden;
+}
+
+.explode-box {
+  position: absolute;
+  top: var(--middle);
+  left: var(--center);
+  /* Never so wide for the stage's height that a layer leaves it. */
+  width: calc(var(--unit) * 100);
+  translate: -50% -50%;
+}
+
+/* The head gives the box its size; the other layers lie over it. */
+.explode-box > .explode-solid {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, var(--travel), 0);
+}
+
+.explode-layer-head {
+  z-index: 6;
+  opacity: 0;
+}
+
+.explode-tilt {
+  transform: perspective(1000px) rotateX(18deg);
+}
+
+.explode-layer-grille {
+  --travel: 25cqh;
+  z-index: 5;
+}
+
+.explode-layer-panel {
+  --travel: 15cqh;
+  z-index: 4;
+}
+
+.explode-layer-wiring {
+  --travel: -4cqh;
+  z-index: 3;
+}
+
+.explode-layer-valves {
+  --travel: -18cqh;
+  z-index: 2;
+}
+
+.explode-layer-cabinet {
+  --travel: -29cqh;
+  z-index: 1;
+}
+
+.explode-bit {
+  --side: calc(var(--w) * var(--unit) * var(--half-x));
+  --rise: calc(var(--w) * var(--unit) * var(--half-y));
+  --x: clamp(
+    var(--side) -
+    var(--center),
+    var(--u) *
+    var(--reach-x),
+    100cqw -
+    var(--center) -
+    var(--side)
+  );
+  --y: clamp(
+    var(--rise) -
+    var(--middle),
+    var(--v) *
+    var(--reach-y),
+    100cqh -
+    var(--middle) -
+    var(--rise)
+  );
+  position: absolute;
+  top: var(--middle);
+  left: var(--center);
+  width: calc(var(--w) * var(--unit));
+  transform: translate3d(var(--x), var(--y), 0) rotate(var(--turn));
+  translate: -50% -50%;
+}
+
+/* Pushed back by light, not by transparency, which would show one through
+   another. */
+.explode-peer img {
+  filter: brightness(0.78) saturate(0.8)
+    drop-shadow(0 0.75rem 1rem var(--shadow));
+}
+
+/* In front of the amplifier: over its layers, with a shadow to say so. */
+.explode-bit[data-front] {
+  z-index: 7;
+}
+
+/* On the picture, so the moving box around it stays cheap to draw. */
+.explode-bit[data-front] img {
+  filter: drop-shadow(0 1rem 1rem var(--shadow));
+}
+
+/* The ground is the site's own: only the glow and the shadows are the hero's. */
+.explode-hero {
+  --glow: color-mix(in srgb, #c7ad8b 28%, transparent);
+  --shadow: rgb(70 45 25 / 35%);
+  /* What the amplifier keeps of itself once apart: on paper a faded picture
+     must go much further back for ink to read over it. */
+  --dim-wide: 0.35;
+  --dim-narrow: 0.2;
+}
+
+.dark .explode-hero {
+  --glow: color-mix(in srgb, var(--primary) 22%, transparent);
+  --shadow: rgb(0 0 0 / 70%);
+  --dim-wide: 0.75;
+  --dim-narrow: 0.45;
+}
+
+/* On the pale ground the amplifier needs a shadow to sit on. */
+:root:not(.dark) .explode-box img {
+  filter: drop-shadow(0 0.75rem 1rem var(--shadow));
+}
+
+.explode-progress {
+  display: none;
+}
+
+.explode-scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* Only where the amplifier closes: the still view is the amplifier apart. */
+.explode-peer {
+  position: absolute;
+  top: calc(var(--middle) + var(--dy) * var(--unit));
+  left: calc(var(--center) + var(--dx) * var(--unit));
+  display: none;
+  width: calc(var(--w) * var(--unit));
+  rotate: var(--turn);
+  translate: -50% -50%;
+}

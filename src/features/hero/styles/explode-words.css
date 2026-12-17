@@ -1,0 +1,112 @@
+/* The words arrive: text rises into place, and a title comes in red while its
+   ink sweeps across in reading order. The first lines on load, the rest as the
+   scroll brings them. */
+/* The hero's words stand a little in, and on a narrow screen read two pixels
+   over the type scale. */
+.explode-copy {
+  padding-inline: 0.5rem;
+}
+
+@media (width < 64rem) {
+  .explode-copy {
+    --text-base: calc(1rem + 2px);
+    --text-lg: calc(1.125rem + 2px);
+    --text-xl: calc(1.25rem + 2px);
+    --text-2xl: calc(1.5rem + 2px);
+    --text-4xl: calc(2.25rem + 2px);
+    --text-5xl: calc(3rem + 2px);
+  }
+}
+
+/* A little of the ground behind each letter, for where one crosses the gear. A
+   title takes it as a filter: a text shadow would paint over its clipped ink. */
+.explode-copy p {
+  font-weight: 500;
+  /* Stacked: one soft shadow alone is too faint to lift a letter. */
+  text-shadow:
+    0 0 0.1em var(--background),
+    0 0 0.25em var(--background),
+    0 0 0.25em var(--background),
+    0 0 0.6em var(--background),
+    0 0 1em var(--background);
+}
+
+.explode-copy :is(h1, h2) {
+  filter: drop-shadow(0 0 0.05em var(--background))
+    drop-shadow(0 0 0.1em var(--background))
+    drop-shadow(0 0 0.25em var(--background));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .explode-intro > * {
+    animation-name: explode-rise;
+    animation-duration: 800ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+  }
+
+  .explode-intro > h1 ~ * {
+    animation-delay: 300ms;
+  }
+
+  @supports (animation-timeline: view()) {
+    .explode-beat:not(.explode-intro) > * {
+      animation-name: explode-rise;
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* Going off the top, a beat falls back instead of just sliding away. */
+    .explode-beat {
+      transform-origin: left;
+      animation-name: explode-leave;
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+/* The sweep. A soft band of red crosses each title, line after line (the span
+   is inline), for as long as the title is on screen: always some red in it. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .explode-ink {
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(
+      100deg,
+      var(--foreground) 25%,
+      var(--primary) 50%,
+      var(--foreground) 75%
+    );
+    background-clip: text;
+    background-size: 200% 100%;
+  }
+
+  .explode-intro .explode-ink {
+    animation-name: explode-ink;
+    animation-duration: 1600ms;
+    animation-timing-function: ease-in-out;
+    animation-delay: 200ms;
+    animation-fill-mode: both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .explode-beat:not(.explode-intro) > h2 {
+      view-timeline: --title block;
+    }
+
+    .explode-beat:not(.explode-intro) .explode-ink {
+      animation-name: explode-ink;
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: --title;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}

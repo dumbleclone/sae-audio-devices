@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "skills": {
+    "next-bundle-optimizer": {
+      "source": "vercel/next.js",
+      "ref": "v16.5.1",
+      "sourceType": "github",
+      "skillPath": "skills/next-bundle-optimizer/SKILL.md",
+      "computedHash": "7c37f80887cf574e146b88d42cf7d8e847a96ac4cbd1a499672213a30a5ba8f5"
+    },
+    "next-cache-components-adoption": {
+      "source": "vercel/next.js",
+      "ref": "v16.5.1",
+      "sourceType": "github",
+      "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+      "computedHash": "61cd12e80fc55f78ed3f40bff5b53bb512f631d07ee225cb791b0a84fb4009d5"
+    },
+    "next-cache-components-optimizer": {
+      "source": "vercel/next.js",
+      "ref": "v16.5.1",
+      "sourceType": "github",
+      "skillPath": "skills/next-cache-components-optimizer/SKILL.md",
+      "computedHash": "5ba84c870ce81c55a8c1b0e45b008c039fda0dfbd5e2e1e7782f2902d3827d51"
+    },
+    "next-dev-loop": {
+      "source": "vercel/next.js",
+      "ref": "v16.5.1",
+      "sourceType": "github",
+      "skillPath": "skills/next-dev-loop/SKILL.md",
+      "computedHash": "4b5bf6a2d3df159775277b3d89f2bdb7c844ba3e6d13ab3738ea96c9e34a3e56"
+    },
+    "next-partial-prefetching-adoption": {
+      "source": "vercel/next.js",
+      "ref": "v16.5.1",
+      "sourceType": "github",
+      "skillPath": "skills/next-partial-prefetching-adoption/SKILL.md",
+      "computedHash": "658bd6f0fa9b1eb5c0d90787fe9839a94cb0bc1d6cb3b79c858d0c1a8f0cdd7c"
+    },
+    "next-partial-prefetching-optimizer": {
+      "source": "vercel/next.js",
+      "ref": "v16.5.1",
+      "sourceType": "github",
+      "skillPath": "skills/next-partial-prefetching-optimizer/SKILL.md",
+      "computedHash": "91179fe2934e633aec17d1e8f3aa6b7392e5c8ea2045f7000e27f0670ebcf473"
+    },
+    "next-performance": {
+      "source": "vercel/next.js",
+      "ref": "v16.5.1",
+      "sourceType": "github",
+      "skillPath": "skills/next-performance/SKILL.md",
+      "computedHash": "fc8d90e3880f130af65f341c05abfc43995ec285bcf51e01449200c22de42787"
+    },
+    "vercel-composition-patterns": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "computedHash": "575757e3e25761c8c562d6e395d29f0b76c98b1273c0bd72d88e6ab1bc9c7d42"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
+    },
+    "vercel-react-view-transitions": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "computedHash": "2033ef20681c90d4f93deee719e55e019c254e496d9bf80381c27cc539292001"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "computedHash": "f3bc47f890f42a44db1007ab390709ec368e4b8c089baee6b0007182236ac474"
+    },
+    "writing-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/writing-guidelines/SKILL.md",
+      "computedHash": "25aa3a33a97bddbcb1847ce4a6169106ec25e5b19b15b99c66e75ab383866ef2"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "test": {
+    "command": "pnpm static:types && pnpm static:knip && pnpm static:knip-production && pnpm test"
+  }
+}
