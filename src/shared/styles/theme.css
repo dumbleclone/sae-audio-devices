@@ -27,6 +27,11 @@
   --accent: #eeeeee;
   --accent-foreground: #0d0d0d;
   --destructive: #b8322b;
+  /* allonfire's toast fills (its ocean Design), one pair for both themes:
+     white on each 7:1 and over. */
+  --toast-foreground: #ffffff;
+  --toast-success: #1b5e3b;
+  --toast-error: #a3231c;
   --border: #d9d9d9;
   --input: #8c8c8c;
   --ring: #b8322b;

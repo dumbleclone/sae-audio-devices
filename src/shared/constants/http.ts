@@ -17,6 +17,7 @@ export const HTTP = {
     CACHE_CONTROL: "cache-control",
     CONTENT_TYPE: "content-type",
     REFERRER_POLICY: "referrer-policy",
+    SEC_FETCH_SITE: "sec-fetch-site",
     STRICT_TRANSPORT_SECURITY: "strict-transport-security",
     X_CONTENT_TYPE_OPTIONS: "x-content-type-options",
     X_DNS_PREFETCH_CONTROL: "x-dns-prefetch-control",
@@ -24,8 +25,10 @@ export const HTTP = {
     X_ROBOTS_TAG: "x-robots-tag",
   },
   STATUS: {
+    FORBIDDEN: 403,
     NOT_FOUND: 404,
     OK: 200,
+    SERVER_ERROR: 500,
   },
   /** Fixed header values. */
   VALUE: {
@@ -38,5 +41,6 @@ export const HTTP = {
     NOINDEX: "noindex",
     NOSNIFF: "nosniff",
     REFERRER_STRICT_ORIGIN: "strict-origin-when-cross-origin",
+    SAME_ORIGIN: "same-origin",
   },
 } as const;

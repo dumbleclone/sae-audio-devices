@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import {
   createTranslator,
-  hasLocale,
   type MessageKeys,
   type Messages,
   type NestedKeyOf,
@@ -10,7 +9,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { env } from "@/environment/environment";
 import { type AppHref, getPathname } from "@/features/i18n/navigation";
-import { type Locale, routing } from "@/features/i18n/routing";
+import { type Locale, languageOf } from "@/features/i18n/routing";
 import EN from "@/features/i18n/translations/en.json" with { type: "json" };
 import IT from "@/features/i18n/translations/it.json" with { type: "json" };
 import { METADATA } from "@/features/metadata/constants/metadata";
@@ -23,13 +22,6 @@ const TRANSLATIONS = { en: EN, it: IT } as const satisfies Record<
   Locale,
   typeof IT
 >;
-
-/**
- * A routed language, or Italian: Next collects an image's metadata at build
- * with a placeholder for `[locale]`.
- */
-const languageOf = (locale: string): Locale =>
-  hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
 
 /**
  * The `Metadata` words without next-intl's request config: an image file is

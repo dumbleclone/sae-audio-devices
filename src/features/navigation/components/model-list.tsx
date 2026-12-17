@@ -4,8 +4,11 @@ import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useId } from "react";
 import type { modelHref } from "@/features/catalog/utils/models";
-import { ROUTE } from "@/features/i18n/constants/route";
-import { type AppHref, usePathname } from "@/features/i18n/navigation";
+import {
+  type AppHref,
+  homeSection,
+  usePathname,
+} from "@/features/i18n/navigation";
 import { ClampedText } from "@/shared/components/clamped-text";
 import { NAV_ICON } from "../constants/nav-icon";
 
@@ -51,12 +54,8 @@ export const ModelList = ({ renderLink, section }: ModelListProps) => {
   const params = useParams();
   const label = useId();
 
-  // The Home section that lists them all. next-intl keeps a `hash` its type
-  // does not name, so it is built apart from the call.
-  const listing = {
-    hash: id,
-    pathname: ROUTE.HOME.PATH,
-  };
+  // The Home section that lists them all.
+  const listing = homeSection(id);
   const item = (href: AppHref, name: string, current: boolean) => (
     <li key={name}>{renderLink({ current, href, name })}</li>
   );

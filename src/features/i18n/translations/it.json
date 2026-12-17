@@ -26,8 +26,36 @@
     }
   },
   "Contact": {
-    "intro": "Per informazioni, preventivi e riparazioni scrivi o chiama Sergio.",
-    "phoneNote": "Lo stesso numero risponde su WhatsApp.",
+    "phone": "Telefono",
+    "form": {
+      "email": "Email",
+      "errors": {
+        "email": "Scrivi un indirizzo email valido.",
+        "required": "Questo campo è obbligatorio.",
+        "tooLong": "Il testo è troppo lungo.",
+        "tooShort": "Il messaggio è troppo corto."
+      },
+      "failed": "Il messaggio non è stato inviato. Puoi scrivere a Sergio per email o chiamarlo.",
+      "message": "Messaggio",
+      "name": "Nome",
+      "privacy": "I tuoi dati servono solo a risponderti.",
+      "noScript": "Il modulo richiede JavaScript. Puoi scrivere a Sergio per email o chiamarlo.",
+      "privacyLink": "Privacy",
+      "send": "Invia",
+      "sending": "Invio in corso",
+      "sent": "Messaggio inviato. Sergio ti risponderà presto.",
+      "subject": "Oggetto"
+    },
+    "intro": "Con passione e impegno, facendo tesoro dell’esperienza acquisita negli anni, Sergio realizza amplificatori BOUTIQUE di altissima qualità, con materiali pensati per ottenere il massimo.",
+    "mail": {
+      "email": "Email",
+      "language": "Lingua del sito",
+      "languages": {
+        "en": "inglese",
+        "it": "italiano"
+      },
+      "name": "Nome"
+    },
     "title": "Contatti"
   },
   "Footer": {
@@ -166,7 +194,7 @@
       "features": {
         "format": "Testata o combo."
       },
-      "summary": "Ispirato ai Dumble Overdrive Special, in versione HRM, non-HRM o Bluesmaster."
+      "summary": "Ispirato ai Dumble Overdrive Special, in versione High Plate, Low Plate o Bluesmaster."
     },
     "rocker": {
       "features": {
@@ -209,6 +237,14 @@
       "label": "Tema",
       "light": "Tema chiaro"
     }
+  },
+  "Privacy": {
+    "collected": "Il modulo raccoglie il tuo nome, la tua email, l’oggetto e il testo del messaggio.",
+    "controller": "I dati che scrivi nel modulo di contatto li riceve e li tratta Sergio Assolari, che risponde al {phone} e a {email}.",
+    "processors": "Il sito è servito da Cloudflare, che fa anche il controllo contro i bot e spedisce l’email.",
+    "rights": "Puoi chiedere a Sergio di vedere, correggere o cancellare i tuoi dati, e puoi rivolgerti al Garante per la protezione dei dati personali.",
+    "title": "Privacy",
+    "use": "Servono solo a risponderti. Il sito non ne tiene copia: il messaggio arriva a Sergio per email."
   },
   "Specs": {
     "chassis": "Formato",

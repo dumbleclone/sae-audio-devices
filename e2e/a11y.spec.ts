@@ -78,10 +78,21 @@ for (const path of PAGES) {
 /** More Shift+Tab presses than a page has controls. */
 const MOST_STOPS = 40;
 
-/** Is the focused control the topmost thing where it stands, not covered? */
-const focusClear = () => {
+/**
+ * Is the focused control the topmost thing where it stands, not covered?
+ * `pansToFields`: WebKit's iPhone never scrolls the page to a focused text
+ * field, since iOS pans to it as its keyboard opens, which Playwright does
+ * not draw; such a field is left out there. WebKit scrolls to a focused
+ * field a frame after the focus, so the check waits two.
+ */
+const focusClear = async (pansToFields: boolean) => {
+  await new Promise(requestAnimationFrame);
+  await new Promise(requestAnimationFrame);
   const focused = document.activeElement;
   if (!focused || focused === document.body) {
+    return true;
+  }
+  if (pansToFields && focused.matches("input, textarea")) {
     return true;
   }
   const { height, left, top, width } = focused.getBoundingClientRect();
@@ -95,6 +106,7 @@ for (const path of [
 ]) {
   test(`${path} never hides the focus under the header`, async ({
     browserName,
+    isMobile,
     page,
   }) => {
     await page.goto(path);
@@ -105,7 +117,10 @@ for (const path of [
       await page.keyboard.press(
         browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab"
       );
-      return (await page.evaluate(focusClear))
+      return (await page.evaluate(
+        focusClear,
+        browserName === "webkit" && isMobile
+      ))
         ? null
         : page.evaluate(() => document.activeElement?.textContent ?? "");
     });

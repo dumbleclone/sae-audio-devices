@@ -16,7 +16,8 @@ built.
 3. Trust (the peak): fully apart, the longest scroll.
 4. Resolve: the page releases, the amp left open.
 5. Range: Model cards arriving.
-6. Intimacy: one calm block with Sergio's number and mail, then the footer.
+6. Intimacy: one calm block with Sergio's number, mail and the form, then the
+   footer.
 
 ## The peak
 

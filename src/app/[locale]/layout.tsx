@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { routing } from "@/features/i18n/routing";
 import { layoutMetadata } from "@/features/metadata/utils/app-metadata";
 import { baseViewport } from "@/features/metadata/utils/base-metadata";
+import { KeepSection } from "@/features/navigation/components/keep-section";
 import { SiteHeader } from "@/features/navigation/components/site-header";
 import { HashSpy } from "@/shared/components/hash-spy";
 import { LocaleDocument } from "@/shared/components/locale-document";
@@ -26,6 +27,8 @@ const LocaleLayout = async ({ children }: { children: ReactNode }) => (
         The header takes the top notch, so a page under it pads the plain
         gutter and fills only what is left. */}
     <div className="flex min-h-dvh flex-col">
+      {/* Before the header, so it listens before its link can be pressed. */}
+      <KeepSection />
       <SiteHeader />
       <HashSpy />
       <div

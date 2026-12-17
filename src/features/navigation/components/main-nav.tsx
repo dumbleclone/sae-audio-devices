@@ -2,7 +2,12 @@
 
 import { useTranslations } from "next-intl";
 import { ROUTE } from "@/features/i18n/constants/route";
-import { Link, usePathname } from "@/features/i18n/navigation";
+import {
+  type AppHref,
+  homeSection,
+  Link,
+  usePathname,
+} from "@/features/i18n/navigation";
 import { ClampedText } from "@/shared/components/clamped-text";
 import {
   NavigationMenu,
@@ -13,6 +18,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/shared/components/ui/navigation-menu";
+import { ANCHOR } from "@/shared/constants/anchor";
 import { cn } from "@/shared/utils/cn";
 import { NAV_ICON } from "../constants/nav-icon";
 import { ModelList, type NavSection, type RenderLink } from "./model-list";
@@ -34,9 +40,12 @@ type MainNavProps = { sections: readonly NavSection[] };
 export const MainNav = ({ sections }: MainNavProps) => {
   const t = useTranslations("Nav");
   const pathname = usePathname();
+  // Contact is a part of Home, never a page, so its entry is never the
+  // current one.
+  const contact = homeSection(ANCHOR.CONTACT);
 
   const page = (
-    href: (typeof ROUTE)["LAB" | "CONTACT"]["PATH"],
+    href: AppHref,
     name: string,
     Icon: (typeof NAV_ICON)[keyof typeof NAV_ICON]
   ) => (
@@ -81,7 +90,7 @@ export const MainNav = ({ sections }: MainNavProps) => {
       <NavigationMenuList className="min-w-0 gap-0.5">
         {sections.map(menu)}
         {page(ROUTE.LAB.PATH, t("lab"), NAV_ICON.lab)}
-        {page(ROUTE.CONTACT.PATH, t("contact"), NAV_ICON.contact)}
+        {page(contact, t("contact"), NAV_ICON.contact)}
       </NavigationMenuList>
     </NavigationMenu>
   );

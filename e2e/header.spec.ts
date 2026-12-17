@@ -7,6 +7,7 @@ import EN from "../src/features/i18n/translations/en.json" with {
 import IT from "../src/features/i18n/translations/it.json" with {
   type: "json",
 };
+import { ANCHOR } from "../src/shared/constants/anchor";
 import { SITE } from "../src/shared/constants/site";
 import { E2E } from "./constants/e2e";
 import { address } from "./utils/locale-path";
@@ -15,6 +16,7 @@ const LAYOUT = /\b(all|top|left|right|bottom|width|height)\b/;
 const DARK_CLASS = /\bdark\b/;
 const HOME = address(ROUTE.HOME.PATH, "it");
 const LAB = address(ROUTE.LAB.PATH, "it");
+const HOME_CONTACT = `${HOME}#${ANCHOR.CONTACT}`;
 const SIZE = {
   desktop: {
     height: E2E.VIEWPORT.DESKTOP.HEIGHT,
@@ -40,7 +42,7 @@ test("the browser is not sent the catalog for its menus", {
       scripts.push(response.text());
     }
   });
-  await page.goto(address(ROUTE.CONTACT.PATH, "it"), {
+  await page.goto(LAB, {
     waitUntil: "networkidle",
   });
   const sent = [await page.content(), ...(await Promise.all(scripts))];
@@ -150,11 +152,64 @@ test.describe("on a desktop", () => {
     );
   });
 
+  test("the language link loads the page anew, never half of it", async ({
+    page,
+  }) => {
+    const model = { model: "ultraphonix" };
+    // Italian is at `/`, so the way back from `/en` goes through a redirect, and
+    // a navigation inside the page that follows one could keep the English
+    // header under the Italian page.
+    await page.goto(address(ROUTE.AMPLIFIERS.MODEL.PATH, "it", model));
+    await page.getByRole("link", { name: IT.Nav.otherLanguage }).click();
+    await page.waitForURL(address(ROUTE.AMPLIFIERS.MODEL.PATH, "en", model));
+    await page.evaluate(() => {
+      Object.assign(window, { stillHere: true });
+    });
+    await page.getByRole("link", { name: EN.Nav.otherLanguage }).click();
+    await page.waitForURL(address(ROUTE.AMPLIFIERS.MODEL.PATH, "it", model));
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+    expect(await page.evaluate(() => "stillHere" in window)).toBe(false);
+  });
+
   test("one press flips the theme", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(HOME);
     await page.getByRole("button", { name: IT.Nav.theme.label }).click();
     await expect(page.locator("html")).toHaveClass(DARK_CLASS);
+  });
+});
+
+test.describe("on a desktop, the menu's Contact entry", () => {
+  test.use({ viewport: SIZE.desktop });
+
+  test("lands on Home's Contact, never marked current", async ({ page }) => {
+    await page.goto(LAB);
+    const entry = page
+      .getByRole("banner")
+      .getByRole("link", { name: IT.Nav.contact });
+    // Never marked current: it leads to a part of Home, not a page.
+    await expect(entry).not.toHaveAttribute("aria-current", "page");
+    await entry.click();
+    await expect(page).toHaveURL(HOME_CONTACT);
+    await expect(
+      page.getByRole("heading", { name: IT.Contact.title })
+    ).toBeInViewport();
+  });
+
+  test("lands there again after the visitor scrolled away", async ({
+    page,
+  }) => {
+    await page.goto(HOME);
+    const entry = page
+      .getByRole("banner")
+      .getByRole("link", { name: IT.Nav.contact });
+    const heading = page.getByRole("heading", { name: IT.Contact.title });
+    await entry.click();
+    await expect(heading).toBeInViewport();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(heading).not.toBeInViewport();
+    await entry.click();
+    await expect(heading).toBeInViewport();
   });
 });
 
@@ -181,6 +236,21 @@ test.describe("on a phone", () => {
     ).toHaveAttribute("href", address(ROUTE.HOME.PATH, "en"));
     await drawer.getByRole("button", { name: IT.Nav.theme.label }).click();
     await expect(page.locator("html")).toHaveClass(DARK_CLASS);
+  });
+
+  test("the drawer's Contact entry lands on Home's Contact", async ({
+    page,
+  }) => {
+    await page.goto(LAB);
+    await page.getByRole("button", { name: IT.Nav.menu }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("link", { name: IT.Nav.contact })
+      .click();
+    await expect(page).toHaveURL(HOME_CONTACT);
+    await expect(
+      page.getByRole("heading", { name: IT.Contact.title })
+    ).toBeInViewport();
   });
 
   test("the drawer holds every link and closes on a choice", async ({
