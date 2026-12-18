@@ -137,6 +137,33 @@ describe("deliverMessage", () => {
     expect(send).not.toHaveBeenCalled();
     expect(report).toHaveBeenCalled();
   });
+
+  it("fails and reports when the bot check takes too long", async () => {
+    const deadline = new AbortController();
+    const timeout = vi
+      .spyOn(AbortSignal, "timeout")
+      .mockReturnValue(deadline.signal);
+    const { context, send } = setup();
+    // Answers only by being aborted; asked with no signal, it would pass.
+    const slow = vi.fn<typeof fetch>(
+      (_url, init) =>
+        new Promise((resolve, reject) => {
+          const signal = init?.signal;
+          if (!signal) {
+            resolve(Response.json({ success: true }));
+            return;
+          }
+          signal.addEventListener("abort", () => reject(signal.reason));
+          deadline.abort();
+        })
+    );
+    const state = await deliverMessage(formData(), { ...context, fetch: slow });
+    expect(timeout).toHaveBeenCalledWith(MESSAGE.BOT_CHECK.TIMEOUT.VERIFY_MS);
+    timeout.mockRestore();
+    expect(state).toEqual({ status: MESSAGE.STATUS.FAILED });
+    expect(send).not.toHaveBeenCalled();
+    expect(report).toHaveBeenCalled();
+  });
 });
 
 describe("deliverMessage, missing what the Worker holds", () => {
