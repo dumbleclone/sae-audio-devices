@@ -226,3 +226,32 @@ test("while the facts are up, the same words under them step back", async ({
     await expect.poll(strength).toBeLessThanOrEqual(0.2);
   }
 });
+
+test.describe("where nothing hovers, two cards to a row", () => {
+  const { HEIGHT, WIDTH } = E2E.VIEWPORT.PHONE_LANDSCAPE;
+  test.use({
+    hasTouch: true,
+    isMobile: true,
+    viewport: { height: HEIGHT, width: WIDTH },
+  });
+
+  test("opening a card's facts leaves its neighbour as it was", async ({
+    page,
+  }) => {
+    // Nothing still sliding when the finger lands.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(address(ROUTE.HOME.PATH, "it"));
+    await page.waitForLoadState("networkidle");
+    const cards = page
+      .getByRole("region", { name: IT.Nav.amplifiers })
+      .getByRole("article");
+    // Laid out, so the lean and the arrival do not count.
+    const tall = (at: number) =>
+      cards.nth(at).evaluate((card) => (card as HTMLElement).offsetHeight);
+    const closed = await tall(0);
+    expect(await tall(1)).toBe(closed);
+    await cards.nth(0).getByRole("button").tap();
+    await expect.poll(() => tall(0)).toBeGreaterThan(closed);
+    expect(await tall(1)).toBe(closed);
+  });
+});

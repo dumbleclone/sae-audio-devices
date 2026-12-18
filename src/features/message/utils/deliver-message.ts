@@ -54,6 +54,7 @@ const botCheckPassed = async (
         secret,
       }),
       method: "POST",
+      signal: AbortSignal.timeout(MESSAGE.BOT_CHECK.TIMEOUT.VERIFY_MS),
     });
     answer = await response.json();
   } catch (error) {
