@@ -15,6 +15,11 @@ export const MESSAGE = {
     TIMEOUT: {
       /** How long a send waits for the check's token before posting without one. */
       TOKEN_MS: 15 * UNIT.MS_PER_SECOND,
+      /**
+       * How long siteverify has to answer. Shorter than a send's wait for its
+       * answer, so a Message is not mailed after the visitor was told it failed.
+       */
+      VERIFY_MS: 10 * UNIT.MS_PER_SECOND,
     },
     VERIFY_URL: `${BOT_CHECK_URL}siteverify`,
   },
