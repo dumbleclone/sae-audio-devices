@@ -51,6 +51,7 @@ export const ServiceCard = ({
   const name = t(`titles.${service}`);
   const Icon = SERVICE_ICON[service];
   const beside = !teaser;
+  const photos = CATALOG.SERVICE_PHOTOS[service];
 
   return (
     <article
@@ -87,12 +88,16 @@ export const ServiceCard = ({
           beside && (flipped ? "sm:order-last sm:-mr-12" : "sm:-ml-12")
         )}
       >
-        {CATALOG.SERVICE_PHOTOS[service].map(({ group, stem }, index) => (
+        {photos.map(({ group, stem }, index) => (
           <MediaImage
             alt={t("photo", { name, number: index + 1 })}
             className={cn(
               "col-start-1 row-start-1 aspect-4/3 w-[84%] max-w-sm rounded-md border-4 border-white object-cover shadow-2xl",
-              index === 0 && "z-20 translate-x-[6%] translate-y-[9%] rotate-3",
+              // Alone, it is lifted past the card's top, not piled.
+              index === 0 &&
+                (photos.length === 1
+                  ? "z-20 translate-x-[5%] translate-y-[-10%] rotate-2"
+                  : "z-20 translate-x-[6%] translate-y-[9%] rotate-3"),
               index === 1 &&
                 "z-10 translate-x-[-9%] translate-y-[-13%] -rotate-6",
               index === 2 && "translate-x-[3%] translate-y-[-14%] rotate-6"
