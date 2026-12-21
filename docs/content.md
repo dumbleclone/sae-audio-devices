@@ -118,6 +118,6 @@ stored with the site (`pnpm media:audio`) with no player yet.
 
 - The phone number is also Sergio's WhatsApp (2026-12-10).
 - The Model is called Rocker (2026-12-10).
-- Sergio's photo folders are renamed to their Group, `<group>/<group>-NN`, in date order; loose photos sit in `misc/`. `assets-sergio/rename-map.json` keeps the old names (2026-12-10).
+- Sergio's photo folders are renamed to their Group, `<group>/<group>-NN`, in date order; loose photos sit in `misc/`. The Lab services' own photos sit in `lab/`, named `lab-<service>-NN` (2026-12-21). `assets-sergio/rename-map.json` keeps the old names (2026-12-10).
 
 - The Lab cards' short titles (`Lab.titles`) are not Sergio's words: he is to approve them.

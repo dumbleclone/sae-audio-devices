@@ -137,6 +137,11 @@ export const CATALOG = {
         },
         {
           group: "overdrive-special",
+          stem: "overdrive-special-46",
+          view: VIEW.STACK,
+        },
+        {
+          group: "overdrive-special",
           stem: "overdrive-special-42",
           view: VIEW.REAR,
         },
@@ -199,6 +204,21 @@ export const CATALOG = {
         stem: "steel-string-singer-06",
       },
       gallery: [
+        {
+          group: "steel-string-singer",
+          stem: "steel-string-singer-13",
+          view: VIEW.FRONT,
+        },
+        {
+          group: "steel-string-singer",
+          stem: "steel-string-singer-14",
+          view: VIEW.STACK,
+        },
+        {
+          group: "steel-string-singer",
+          stem: "steel-string-singer-15",
+          view: VIEW.REAR,
+        },
         {
           group: "steel-string-singer",
           stem: "steel-string-singer-05",

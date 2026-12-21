@@ -97,8 +97,8 @@
       },
       "stage": {
         "title": "Per live e studio",
-        "body": "Estremamente dinamici e con armoniche avvolgenti, per il chitarrista professionista e amatoriale. Cabinet curati, anche belli da vedere.",
-        "short": "Dinamici, armoniche avvolgenti, cabinet curati."
+        "body": "Estremamente dinamici e con armoniche avvolgenti, per il chitarrista professionista e amatoriale. Layout cablaggi e cabinet curati nei minimi particolari.",
+        "short": "Dinamici, armoniche avvolgenti, cablaggi e cabinet curati."
       }
     },
     "labLink": "Tutti i servizi del Lab",
@@ -128,7 +128,7 @@
     "title": "Servizi del Lab",
     "titles": {
       "bias": "Valvole e bias",
-      "build": "Amplificatori su misura",
+      "build": "Amplificatori Custom",
       "cabinets": "Speaker cabinet",
       "pedals": "Pedali custom",
       "pickups": "Pickup e cablaggi",
@@ -166,7 +166,7 @@
       "features": {
         "circuit": "Circuito Fender 5E3 modificato."
       },
-      "summary": "Una Fender 5E3 modificata, da 15 W."
+      "summary": "Un Fender 5E3 modificato, da 15 W."
     },
     "cabinet-1x12": {
       "features": {
@@ -208,7 +208,7 @@
         "filters": "Filtri HI e LO.",
         "reverb": "Riverbero."
       },
-      "summary": "Tutto valvolare, fino a 130 W, con riverbero."
+      "summary": "Testata interamente valvolare, solo canale pulito con reverbero, dal suono cristallino e potente. Potenza fino a 130W"
     },
     "ultraphonix": {
       "features": {
@@ -216,7 +216,7 @@
         "circuit": "Circuito Fender Bandmaster modificato.",
         "reverb": "Riverbero."
       },
-      "summary": "Una Fender Bandmaster modificata, da 45 W, con riverbero."
+      "summary": "Un Fender Bandmaster modificato, da 45 W, con riverbero."
     }
   },
   "Nav": {
